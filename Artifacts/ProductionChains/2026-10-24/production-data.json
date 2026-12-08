@@ -1,0 +1,287 @@
+{
+  "language": "English",
+  "icon_size": 256,
+  "food_variants_share_resource": true,
+  "processing_ratios": null,
+  "scope": "Visual assignment only. Yield values come from assignment sources, not implemented runtime production.",
+  "chains": [
+    {
+      "id": "01-farming",
+      "title": "FOOD · FARMING",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.7",
+      "base": 5,
+      "bonus": 2,
+      "output": 10,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "farmer",
+          "label": "Farmers"
+        },
+        {
+          "kind": "terrain",
+          "id": "prairie",
+          "label": "Prairie (open)"
+        },
+        {
+          "kind": "goods",
+          "id": "food",
+          "label": "Food",
+          "formula": "5 × 2 = 10"
+        }
+      ]
+    },
+    {
+      "id": "02-fishing",
+      "title": "FOOD · FISHING",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.3",
+      "base": 4,
+      "bonus": 2,
+      "output": 8,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "fisherman",
+          "label": "Fishermen"
+        },
+        {
+          "kind": "terrain",
+          "id": "ocean-with-fish",
+          "label": "Ocean with Fish"
+        },
+        {
+          "kind": "goods",
+          "id": "fish",
+          "label": "Food (Fish)",
+          "formula": "4 × 2 = 8"
+        }
+      ]
+    },
+    {
+      "id": "03-sugar-rum",
+      "title": "SUGAR → RUM",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.17",
+      "base": 1,
+      "bonus": 2,
+      "output": 2,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "sugar-planter",
+          "label": "Sugar Planters"
+        },
+        {
+          "kind": "terrain",
+          "id": "swamp",
+          "label": "Swamp (open)"
+        },
+        {
+          "kind": "goods",
+          "id": "sugar",
+          "label": "Sugar",
+          "formula": "1 × 2 = 2"
+        },
+        {
+          "kind": "units",
+          "id": "rum-distiller",
+          "label": "Rum Distiller"
+        },
+        {
+          "kind": "goods",
+          "id": "rum",
+          "label": "Rum"
+        }
+      ]
+    },
+    {
+      "id": "04-tobacco-cigar",
+      "title": "TOBACCO → CIGAR",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, pp.11,21; Plain and Hills tie at 3, Plain selected for open farmland",
+      "base": 3,
+      "bonus": 2,
+      "output": 6,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "tobacco-planter",
+          "label": "Tobacco Planters"
+        },
+        {
+          "kind": "terrain",
+          "id": "plain",
+          "label": "Plain (open)"
+        },
+        {
+          "kind": "goods",
+          "id": "tobacco",
+          "label": "Tobacco",
+          "formula": "3 × 2 = 6"
+        },
+        {
+          "kind": "units",
+          "id": "tobacconist",
+          "label": "Tobacconists"
+        },
+        {
+          "kind": "goods",
+          "id": "cigar",
+          "label": "Cigar"
+        }
+      ]
+    },
+    {
+      "id": "05-cotton-clothes",
+      "title": "COTTON → CLOTHES",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.9",
+      "base": 4,
+      "bonus": 2,
+      "output": 8,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "cotton-planter",
+          "label": "Cotton Planters"
+        },
+        {
+          "kind": "terrain",
+          "id": "savanna",
+          "label": "Savanna (open)"
+        },
+        {
+          "kind": "goods",
+          "id": "cotton",
+          "label": "Cotton",
+          "formula": "4 × 2 = 8"
+        },
+        {
+          "kind": "units",
+          "id": "weaver",
+          "label": "Weavers"
+        },
+        {
+          "kind": "goods",
+          "id": "clothes",
+          "label": "Clothes"
+        }
+      ]
+    },
+    {
+      "id": "06-furs-coats",
+      "title": "FURS → COATS",
+      "source": "forest_terrain_week3_Passakorn.pdf, p.9; proposed assignment ratings",
+      "base": 5,
+      "bonus": 2,
+      "output": 10,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "fur-trapper",
+          "label": "Fur Trapper"
+        },
+        {
+          "kind": "terrain",
+          "id": "boreal-forest",
+          "label": "Boreal Forest"
+        },
+        {
+          "kind": "goods",
+          "id": "furs",
+          "label": "Furs",
+          "formula": "5 × 2 = 10"
+        },
+        {
+          "kind": "units",
+          "id": "fur-trader",
+          "label": "Fur Traders"
+        },
+        {
+          "kind": "goods",
+          "id": "coat",
+          "label": "Coats"
+        }
+      ]
+    },
+    {
+      "id": "07-ore-tools-musket",
+      "title": "IRON ORE → TOOLS → MUSKET",
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.23",
+      "base": 5,
+      "bonus": 2,
+      "output": 10,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "ore-miner",
+          "label": "Ore Miners"
+        },
+        {
+          "kind": "terrain",
+          "id": "mountains",
+          "label": "Mountains"
+        },
+        {
+          "kind": "goods",
+          "id": "iron-ore",
+          "label": "Iron Ore",
+          "formula": "5 × 2 = 10"
+        },
+        {
+          "kind": "units",
+          "id": "blacksmith",
+          "label": "Blacksmith"
+        },
+        {
+          "kind": "goods",
+          "id": "tools",
+          "label": "Tools"
+        },
+        {
+          "kind": "units",
+          "id": "gunsmith",
+          "label": "Gunsmiths"
+        },
+        {
+          "kind": "goods",
+          "id": "musket",
+          "label": "Musket"
+        }
+      ]
+    },
+    {
+      "id": "08-lumber-hammer",
+      "title": "LUMBER → HAMMER",
+      "source": "forest_terrain_week3_Passakorn.pdf, p.1; proposed assignment ratings",
+      "base": 5,
+      "bonus": 2,
+      "output": 10,
+      "nodes": [
+        {
+          "kind": "units",
+          "id": "lumberjack",
+          "label": "Lumberjacks"
+        },
+        {
+          "kind": "terrain",
+          "id": "conifer-forest",
+          "label": "Conifer Forest"
+        },
+        {
+          "kind": "goods",
+          "id": "lumber",
+          "label": "Lumber",
+          "formula": "5 × 2 = 10"
+        },
+        {
+          "kind": "units",
+          "id": "carpenter",
+          "label": "Carpenter"
+        },
+        {
+          "kind": "goods",
+          "id": "hammer",
+          "label": "Hammer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01-armory",
+    "name": "Armory",
+    "role": "Tools → Musket",
+    "description": "A compact, low fortified timber armorer’s workshop, stout charcoal slate roof and double plank doors, one partly open. A clearly readable rack with three full-length wood-stock muskets just outside and a small metalworking bench. Compact practical workshop with a stone footing, no battlements."
+  },
+  {
+    "id": "02-blacksmiths-house",
+    "name": "Blacksmith's House",
+    "role": "Iron Ores → Tools",
+    "description": "An open-front timber smithy under a short charcoal roof, a conspicuous chunky stone chimney and modest orange forge glow. A black anvil just outside under the roof, a few dark iron ore lumps and one pair of tongs. Broad low silhouette, earthy iron-dark color."
+  },
+  {
+    "id": "03-carpenters-shop",
+    "name": "Carpenter's Shop",
+    "role": "Lumber → Hammers",
+    "description": "A modest open-front carpenter’s shop with a weathered ochre shingle gable and timber frame. Clearly show stacked squared pale lumber, a simple bench and one large wooden carpenter's mallet. Open woodworking bay visible from the front, no smoke or forge."
+  },
+  {
+    "id": "04-church",
+    "name": "Church",
+    "role": "Produces Cross",
+    "description": "A small, narrow early-settlement timber chapel, warm ivory daub walls, gray oak-shingled roof and a simple tall wooden cross on the front gable. One arched door and two narrow plain windows, small stone steps. The cross silhouette is conspicuous. Modest one-room chapel, no bell tower or ornate stone cathedral."
+  },
+  {
+    "id": "05-dock",
+    "name": "Dock",
+    "role": "Fishing and ship berthing",
+    "description": "A short L-shaped wooden fishing dock on stout timber pilings, two tied mooring posts, a hanging fishing net and a small wicker fish basket. Include a narrow irregular patch of deep blue water directly beneath the pilings fading cleanly at the edge and a tiny stony shore at one end. Read as a low horizontal jetty and usable boat berth. No big ship that obscures the pier."
+  },
+  {
+    "id": "06-fur-traders-house",
+    "name": "Fur Trader's House",
+    "role": "Fur → Coat",
+    "description": "A small dark-log trading cabin with moss-brown shingles and a low covered porch. An unmistakable pale tan stretched animal pelt on a wooden rack attached to the front porch and a brown fur-lined coat on a peg beside the door. Simple rural trading post with a few plain bundled bales."
+  },
+  {
+    "id": "07-printing-press",
+    "name": "Printing Press",
+    "role": "Increases Bell bonus",
+    "description": "A modest taller narrow timber-and-plaster printing shop with a muted burgundy roof. Large open shuttered front bay prominently shows a clearly legible wood hand printing press with chunky timber uprights, central screw and a pale sheet. A few loose paper sheets drying beside it. The visible hand press is the feature, no floating symbols or lettering."
+  },
+  {
+    "id": "08-rum-distillers-house",
+    "name": "Rum Distiller's House",
+    "role": "Sugar → Rum",
+    "description": "A small one-story distiller's timber hut with a short copper-brown roof and broad sheltered open bay. Prominent squat copper pot still with a curved outlet pipe visible in the bay, two wooden barrels and a few cut sugarcane lengths by the doorstep. Copper still is large and obvious; compact early workshop, no factory."
+  },
+  {
+    "id": "09-schoolhouse",
+    "name": "Schoolhouse",
+    "role": "Teaches basic professions",
+    "description": "A simple one-room timber schoolhouse with white limewash, muted blue-green shingles and a broad open doorway revealing a wooden bench. In front, a small wooden stand holding a conspicuous open book with blank pale pages and a blank dark writing slate. Small quiet civic building with neat two-step entrance, no cross or bell."
+  },
+  {
+    "id": "10-stable",
+    "name": "Stable",
+    "role": "Produces Horses",
+    "description": "A small red-brown timber stable with a pitched straw-brown shingled roof, two open half-height stall doors and one clearly visible brown horse head above the front half-door. Modest hay bundle and a low wooden trough at the side. Compact barn silhouette."
+  },
+  {
+    "id": "11-tobacconists-house",
+    "name": "Tobacconist's House",
+    "role": "Tobacco → Cigar",
+    "description": "A narrow small plank workshop with warm rust shingles and a covered open front. Prominent large brown cured tobacco leaves hang in two distinct bunches under the eaves, with a few thick plain unbranded rolled cigars on a small worktable at the doorway. Tobacco leaves and rolls as trade goods only. No chimney smoke or signs."
+  },
+  {
+    "id": "12-townhall",
+    "name": "Townhall",
+    "role": "Produces Bell",
+    "description": "A modest early-settlement town meeting hall, wider and slightly more symmetrical than the workshops, with cream half-timbered walls, dark umber shingle roof and a small open wooden cupola containing a clearly visible brass bell. Central double doors and short stairs. Distinct civic silhouette, no religious cross or imposing stone columns."
+  },
+  {
+    "id": "13-warehouse",
+    "name": "Warehouse",
+    "role": "Adds 100 storage capacity",
+    "description": "A broad, low plain timber warehouse with an unadorned dark plank gable roof, very wide loading doors, a low loading ramp, stacked wooden crates and two sacks. The broad utilitarian storehouse silhouette and packed cargo are unmistakable. Few windows, simple rough clapboard."
+  },
+  {
+    "id": "14-weavers-house",
+    "name": "Weaver's House",
+    "role": "Cotton → Clothes",
+    "description": "A small wood-and-daub weaver's workshop with muted desaturated indigo-brown shingles. Its open front reveals a readable compact wooden handloom with cream-colored warp threads. Folded pale cloth and a few cotton bolls on a front bench. Fabric and loom visibly distinguish this building."
+  },
+  {
+    "id": "15-stockade",
+    "name": "Stockade",
+    "role": "Defends the town",
+    "description": "A clearly LOW waist-high basic defensive timber enclosure shown as a short three-sided open U of rough pointed posts with a simple low hinged gate at the front and two short corner braces. Close-set sharpened stakes, thick enough to read at icon scale. Small footprint. Low open structure, no towers, walls above a person's waist, castle or buildings."
+  },
+  {
+    "id": "16-custom-house",
+    "name": "Custom House",
+    "role": "Collects taxes",
+    "description": "A small orderly waterfront customs office with dark blue-gray shutters, warm off-white timber-and-daub and a modest porch, compact square shape. At the entrance a visible brass beam balance scale with two pans, a few gold coins and an open unlettered ledger on a narrow counter, one bound merchant parcel beside it. Simple tax office, no flags, signage, bell or grand columns."
+  }
+]

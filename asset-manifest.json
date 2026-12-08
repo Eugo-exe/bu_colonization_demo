@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedUtc": "2026-10-09T19:12:12.924945+00:00",
   "assetCount": 57,
-  "scope": "57 retained assignment images; all 20 land sprites are registered through the existing LandUnitData catalog in Map01. Starting unit composition is unchanged.",
+  "scope": "57 retained foundation images, 79 retained assignment exports and one generated atlas containing 13 faction portraits. Presentation is authored into the three saved scenes and UI prefabs.",
   "counts": {
     "terrain": 11,
     "forest": 7,
@@ -12,10 +12,10 @@
   },
   "runtimeData": {
     "hexSO": 11,
-    "landSO": 20,
+    "landSO": 27,
     "navalSO": 6,
     "factionSO": 13,
-    "landEnumEntries": 20
+    "landEnumEntries": 27
   },
   "assets": [
     {
@@ -1101,5 +1101,6 @@
         "historicalReview": "LAND_UNIT_REFERENCES.md"
       }
     ]
-  }
+  },
+  "integrationManifest": "docs/assignment-integration-manifest.json"
 }

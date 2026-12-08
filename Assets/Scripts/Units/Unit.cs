@@ -16,7 +16,9 @@ public enum UnitStatus
     Clearing,
     Building,
     WorkInField,
-    WorkInTown
+    WorkInTown,
+    Hidden,
+    ToBoard
 }
 
 public class Unit : MonoBehaviour, IPointerClickHandler
@@ -66,6 +68,10 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     public Hex TargetHex { get { return targetHex; } set { targetHex = value; } }
 
     [SerializeField]
+    protected Unit targetUnit;
+    public Unit TargetUnit { get { return targetUnit; } set { targetUnit = value; } }
+
+    [SerializeField]
     protected bool isMoving = false;
     public bool IsMoving { get { return isMoving; } set { isMoving = value; } }
 
@@ -86,23 +92,34 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     protected SpriteRenderer borderSprite;
 
+    [Header("Status")]
+    [SerializeField]
+    protected SpriteRenderer statusSprite;
+    public SpriteRenderer StatusSprite { get { return statusSprite; } }
+
+    [Header("Status Sprites")]
+    [SerializeField]
+    private Sprite[] statusSpritesList;
+    public Sprite[] StatusSpritesList { get { return statusSpritesList; } }
+
+    [SerializeField]
+    protected Hex destinationHex;
+    public Hex DestinationHex { get { return destinationHex; } set { destinationHex = value; } }
+
     [SerializeField]
     protected GameManager gameMgr;
 
+    [SerializeField]
+    protected UIManager uiMgr;
+
     protected void RefreshPointerCollider()
     {
-        // Physics2DRaycaster reads sorting from the renderer on the collider object.
-        // Keep the pointer target on the visible sprite so it also hides with passengers.
         var rootCollider = GetComponent<Collider2D>();
-        if (rootCollider != null)
-            rootCollider.enabled = false;
-
-        var spriteCollider = unitSprite.GetComponent<BoxCollider2D>();
-        if (spriteCollider == null)
-            spriteCollider = unitSprite.gameObject.AddComponent<BoxCollider2D>();
-
-        spriteCollider.offset = unitSprite.sprite.bounds.center;
-        spriteCollider.size = unitSprite.sprite.bounds.size;
+        if (rootCollider != null) rootCollider.enabled = false;
+        var hit = unitSprite.GetComponent<BoxCollider2D>();
+        if (hit == null) hit = unitSprite.gameObject.AddComponent<BoxCollider2D>();
+        hit.offset = unitSprite.sprite.bounds.center;
+        hit.size = unitSprite.sprite.bounds.size;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -119,12 +136,79 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             MoveToHex();
         }
 
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        if (Keyboard.current != null && gameMgr.CanIssueMapOrders && Keyboard.current.enterKey.wasPressedThisFrame)
         {
             if (this == gameMgr.CurUnit && curHex.HasTown)
             {
                 if (curHex.Town != null)
                     gameMgr.SetupCurrentTown(curHex.Town);
+            }
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (!gameMgr.CanIssueMapOrders) return;
+        if (eventData.button == PointerEventData.InputButton.Left && this == gameMgr.CurUnit)
+        {
+            var candidates = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventData, candidates);
+            Hex pointed = null;
+            foreach (var candidate in candidates)
+            {
+                pointed = candidate.gameObject.GetComponent<Hex>();
+                if (pointed != null) break;
+            }
+            foreach (var candidate in candidates)
+            {
+                Unit other = candidate.gameObject.GetComponentInParent<Unit>();
+                if (other != null && other != this && other.Faction == gameMgr.PlayerFaction && other.CurHex == pointed)
+                {
+                    gameMgr.SelectPlayerUnit(other);
+                    return;
+                }
+            }
+        }
+        // Resolve the terrain beneath an overlapping ship or selection sprite first.
+        if (eventData.button == PointerEventData.InputButton.Right && gameMgr.CurUnit != null)
+        {
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventData, hits);
+            foreach (var hit in hits)
+            {
+                var pointed = hit.gameObject.GetComponent<Hex>();
+                if (pointed == null) continue;
+                pointed.OnPointerClick(eventData);
+                return;
+            }
+        }
+        //Debug.Log("Mouse Click");
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            if (faction == gameMgr.PlayerFaction)
+            {
+                gameMgr.SelectPlayerUnit(this);
+            }
+        }
+
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (gameMgr.CurUnit != null && gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
+            {
+                if (faction == gameMgr.PlayerFaction)//same side unit
+                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
+                else//diff side unit
+                {
+                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+
+                    if (curHex.MoveCost > gameMgr.CurUnit.MovePoint)
+                        return;
+
+                    if (faction.AtPeaceWithPlayer == false)//normal attack
+                        gameMgr.CurUnit.AttackUnit(curHex, this);
+                    else//declare war
+                        gameMgr.ToAttackNationAtPeace(this);
+                }
             }
         }
     }
@@ -159,86 +243,10 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         flagSprite.sortingOrder = 3;
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        //Debug.Log("Mouse Click");
-        if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            if (faction == gameMgr.PlayerFaction)
-            {
-                if (this == gameMgr.CurUnit)
-                {
-                    // The selected sprite's hit box can cover an adjacent own unit.
-                    var hits = new System.Collections.Generic.List<RaycastResult>();
-                    EventSystem.current.RaycastAll(eventData, hits);
-                    Hex pointedHex = null;
-                    foreach (var hit in hits)
-                    {
-                        pointedHex = hit.gameObject.GetComponent<Hex>();
-                        if (pointedHex != null)
-                            break;
-                    }
-                    foreach (var hit in hits)
-                    {
-                        Unit pointedUnit = hit.gameObject.GetComponentInParent<Unit>();
-                        if (pointedUnit != null && pointedUnit != this && pointedUnit.Faction == gameMgr.PlayerFaction
-                            && pointedUnit.CurHex == pointedHex)
-                        {
-                            ExecuteEvents.ExecuteHierarchy(hit.gameObject, eventData, ExecuteEvents.pointerClickHandler);
-                            return;
-                        }
-                    }
-                }
-                gameMgr.SelectPlayerUnit(this);
-            }
-        }
-
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            if (gameMgr.CurUnit == null)
-                return;
-
-            // The selected unit or its transport can overlap a neighbouring hex.
-            // Route that click to the pointed hex, not another unit on our hex.
-            if (curHex == gameMgr.CurUnit.CurHex)
-            {
-                var hits = new System.Collections.Generic.List<RaycastResult>();
-                EventSystem.current.RaycastAll(eventData, hits);
-                Hex pointedHex = null;
-                foreach (var hit in hits)
-                {
-                    pointedHex = hit.gameObject.GetComponent<Hex>();
-                    if (pointedHex != null)
-                        break;
-                }
-                foreach (var hit in hits)
-                {
-                    Unit pointedUnit = hit.gameObject.GetComponentInParent<Unit>();
-                    if (pointedUnit != null && pointedUnit.CurHex != curHex
-                        && pointedUnit.CurHex == pointedHex)
-                    {
-                        ExecuteEvents.ExecuteHierarchy(hit.gameObject, eventData, ExecuteEvents.pointerClickHandler);
-                        return;
-                    }
-                }
-                if (pointedHex != null && gameMgr.CheckIfHexIsAdjacent(curHex, pointedHex))
-                    gameMgr.CurUnit.PrepareMoveToHex(pointedHex);
-                return;
-            }
-
-            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
-            {
-                if (faction == gameMgr.PlayerFaction)//same side unit
-                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
-                else//diff side unit
-                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
-            }
-        }
-    }
-
     public virtual bool CanMoveToHex(Hex target)
     {
-        return target != null && target.MoveCost <= movePoint;
+        return target != null && curHex != null && !isMoving && movePoint > 0
+            && target.MoveCost <= movePoint && gameMgr.CheckIfHexIsAdjacent(curHex, target);
     }
 
     public virtual void PrepareMoveToHex(Hex target) //Begin to move by RC or AI auto movement
@@ -255,26 +263,30 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         if (faction == gameMgr.PlayerFaction)
             gameMgr.LeaveSeenFogAroundUnit(this);
+
+        gameMgr.ShowOtherLandUnits(this);
     }
 
-    protected virtual void StayOnHex(Hex targetHex)
+    public virtual void StayOnHex(Hex targetHex)
     {
         //Old Hex
         curHex.UnitsInHex.Remove(this);
 
         isMoving = false;
         curHex = targetHex;
-        targetHex = null;
+        this.targetHex = null;
+        curPos = curHex.Pos;
         transform.position = curHex.transform.position; //confirm position to match this hex
 
         //New Hex
-        curHex.UnitsInHex.Add(this);
+        if (!curHex.UnitsInHex.Contains(this)) curHex.UnitsInHex.Add(this);
 
         if (faction == gameMgr.PlayerFaction)
         {
             gameMgr.ClearDarkFogAroundUnit(this);
             ToggleBorder(true, Color.green);
         }
+        gameMgr.HideOtherLandUnits(this);
     }
 
     private void MoveToHex()
@@ -294,5 +306,70 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             if (faction == gameMgr.PlayerFaction)
                 gameMgr.ClearDarkFogAroundEveryUnit(faction);
         }
+    }
+
+    public void AttackUnit(Hex target, Unit defender) //Begin to Attack
+    {
+        //Debug.Log($"MoveCost-{target.MoveCost}");
+        //Debug.Log($"UnitMovementP-{movePoint}");
+        //Debug.Log("Attack");
+
+        if (target == null || defender == null || isMoving || curHex == null || movePoint <= 0
+            || target.MoveCost > movePoint || !gameMgr.CheckIfHexIsAdjacent(curHex, target))
+            return;
+
+        //isMoving = true;
+        targetHex = target;
+        targetUnit = defender;
+        //Debug.Log($"Target Pos:{targetHex.transform.position.x},{targetHex.transform.position.y}");
+
+        //Attack Animation
+
+        gameMgr.StartCombat(this, defender);
+    }
+
+    public void ChangeStatusIcon()
+    {
+        if (statusSprite == null)
+            return;
+
+        switch (unitStatus)
+        {
+            case UnitStatus.Clearing:
+                statusSprite.gameObject.SetActive(true);
+                statusSprite.sprite = statusSpritesList[0];
+                break;
+            case UnitStatus.Building:
+                statusSprite.gameObject.SetActive(true);
+                statusSprite.sprite = statusSpritesList[1];
+                break;
+            default:
+                statusSprite.gameObject.SetActive(false);
+                statusSprite.sprite = null;
+                break;
+        }
+    }
+
+    public void CheckMoveToDestination()
+    {
+        if (destinationHex == null)
+            return;
+
+        Hex nextHex = null;
+
+        //Find destination hex
+
+        //Debug.Log($"dest:{destinationHex.X}, {destinationHex.Y}");
+        nextHex = HexCalculator.FindNextHexToGo(this, CurHex, destinationHex, gameMgr.AllHexes);
+
+        if (nextHex == null)
+            return;
+
+        PrepareMoveToHex(nextHex);
+    }
+
+    public void SetUnitDestination(Hex hex)
+    {
+        destinationHex = hex;
     }
 }

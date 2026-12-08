@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-07",
+  "image_file_checks": "passed",
+  "primary_screens": 10,
+  "additional_royal_source_variant": 1,
+  "screen_size": [
+    1920,
+    1080
+  ],
+  "character_count": 7,
+  "character_size": [
+    768,
+    1024
+  ],
+  "character_alpha_and_margins": "passed",
+  "blank_dialogue_composites": 7,
+  "background_count": 3,
+  "original_goods_byte_identical": 16,
+  "visual_review": {
+    "ten_screen_overview": "reviewed for composition, character placement, shared style, and basic legibility",
+    "full_resolution_screens_reviewed": [
+      "01-europe-harbor",
+      "03-scout-dialog",
+      "10-main-menu",
+      "05-royal-source-portrait-variant"
+    ],
+    "generated_native_art": "all eleven native images viewed",
+    "text_bounds": "builder measured each label against its rectangle and passed"
+  },
+  "historical_certification": "not certified 100 percent; see HISTORICAL-REFERENCES.md",
+  "unity_runtime_tested": false,
+  "archive": {
+    "name": "charted-horizons-dialog-ui.zip",
+    "entries": 81,
+    "crc": "passed",
+    "all_entries_equal_source_files": true
+  }
+}

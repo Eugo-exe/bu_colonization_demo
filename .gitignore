@@ -81,3 +81,6 @@ crashlytics-build.properties
 .mcp.json
 Assets/Resources/PerformanceTestRunInfo.json*
 Assets/Resources/PerformanceTestRunSettings.json*
+
+# Packaged art bundles: one exceeds the GitHub 100 MB limit. Their files are committed individually.
+Artifacts/**/*.zip

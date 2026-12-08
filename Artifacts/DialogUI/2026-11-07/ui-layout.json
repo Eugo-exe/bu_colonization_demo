@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "title": "CHARTERED HORIZONS",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "origin": "top-left",
+    "units": "pixels"
+  },
+  "era": "circa 1600-1650; preview year 1644",
+  "characterIds": [
+    "scout",
+    "naval-officer",
+    "king-philip-iv-1644",
+    "colonist-woman",
+    "military-officer",
+    "missionary",
+    "merchant"
+  ],
+  "goods": [
+    {
+      "id": "01-corn",
+      "name": "Corn"
+    },
+    {
+      "id": "02-sugar",
+      "name": "Sugar"
+    },
+    {
+      "id": "03-tobacco",
+      "name": "Tobacco"
+    },
+    {
+      "id": "04-cotton",
+      "name": "Cotton"
+    },
+    {
+      "id": "05-furs",
+      "name": "Furs"
+    },
+    {
+      "id": "06-lumber",
+      "name": "Lumber"
+    },
+    {
+      "id": "07-iron-ore",
+      "name": "Iron Ore"
+    },
+    {
+      "id": "08-silver",
+      "name": "Silver"
+    },
+    {
+      "id": "09-horse",
+      "name": "Horse"
+    },
+    {
+      "id": "10-rum",
+      "name": "Rum"
+    },
+    {
+      "id": "11-cigar",
+      "name": "Cigar"
+    },
+    {
+      "id": "12-cloth",
+      "name": "Cloth"
+    },
+    {
+      "id": "13-coat",
+      "name": "Coat"
+    },
+    {
+      "id": "14-trade-goods",
+      "name": "Trade Goods"
+    },
+    {
+      "id": "15-tools",
+      "name": "Tools"
+    },
+    {
+      "id": "16-musket",
+      "name": "Musket"
+    }
+  ],
+  "harbor": {
+    "zones": [
+      {
+        "x": 48,
+        "w": 448,
+        "title": "Expected Arrivals"
+      },
+      {
+        "x": 518,
+        "w": 448,
+        "title": "Bound for the Colonies"
+      },
+      {
+        "x": 988,
+        "w": 566,
+        "title": "Loading at the Quay"
+      }
+    ],
+    "market": {
+      "x": 24,
+      "y": 938,
+      "cellWidth": 112,
+      "cellHeight": 122,
+      "gap": 5,
+      "count": 16
+    },
+    "services": [
+      "Recruit",
+      "Purchase",
+      "Train"
+    ],
+    "pricePolicy": "No invented prices baked into artwork. Add live buy/sell prices as runtime text."
+  },
+  "dialogue": {
+    "board": {
+      "x": 470,
+      "y": 420,
+      "width": 1390,
+      "height": 560
+    },
+    "character": {
+      "x": 38,
+      "y": 48,
+      "width": 720,
+      "height": 960
+    },
+    "title": {
+      "x": 800,
+      "y": 451,
+      "width": 1010,
+      "height": 52
+    },
+    "subtitle": {
+      "x": 802,
+      "y": 500,
+      "width": 995,
+      "height": 25
+    },
+    "body": {
+      "x": 800,
+      "y": 577,
+      "width": 980,
+      "height": 158
+    },
+    "note": {
+      "x": 820,
+      "y": 762,
+      "width": 970,
+      "height": 41
+    },
+    "primary": {
+      "x": 800,
+      "y": 851,
+      "width": 450,
+      "height": 80
+    },
+    "secondary": {
+      "x": 1280,
+      "y": 851,
+      "width": 450,
+      "height": 80
+    }
+  },
+  "dialogs": [
+    {
+      "id": "03-scout-dialog",
+      "character": "scout",
+      "title": "SCOUT REPORT",
+      "subtitle": "EXPLORATION  /  FRONTIER DISPATCH",
+      "body": "The river continues beyond the wooded ridge. Shall I press onward and survey the next valley?",
+      "note": "Choose the next step for this expedition.",
+      "primary": "Continue Exploring",
+      "secondary": "Return to Colony",
+      "accent": "#526C3B",
+      "background": "frontier-background"
+    },
+    {
+      "id": "04-naval-dialog",
+      "character": "naval-officer",
+      "title": "NAVAL REPORT",
+      "subtitle": "SEAMANSHIP  /  LANDFALL",
+      "body": "Land lies ahead, Governor. Shall we put the landing party ashore or keep the company aboard?",
+      "note": "Select a landing order.",
+      "primary": "Make Landfall",
+      "secondary": "Stay Aboard",
+      "accent": "#3A626E",
+      "background": "europe-harbor-background"
+    },
+    {
+      "id": "05-royal-dialog",
+      "character": "king-philip-iv-1644",
+      "title": "THE SPANISH CROWN",
+      "subtitle": "PHILIP IV  /  SPAIN  /  1644",
+      "body": "A dispatch from the Crown awaits your response. Review its terms before sending a reply.",
+      "note": "Open the royal dispatch.",
+      "primary": "Read Dispatch",
+      "secondary": "Return",
+      "accent": "#833930",
+      "background": "frontier-background"
+    },
+    {
+      "id": "06-colony-dialog",
+      "character": "colonist-woman",
+      "title": "COLONY NEWS",
+      "subtitle": "TOWN AFFAIRS  /  WAREHOUSE",
+      "body": "The warehouse is nearly full. Review our stored goods and arrange space for the next harvest.",
+      "note": "Open the colony to review storage.",
+      "primary": "Open Colony",
+      "secondary": "Continue",
+      "accent": "#A36B34",
+      "background": "frontier-background"
+    },
+    {
+      "id": "07-military-dialog",
+      "character": "military-officer",
+      "title": "MILITARY COUNCIL",
+      "subtitle": "GARRISON  /  DEFENSIVE ORDERS",
+      "body": "The watch has reported movement beyond the stockade. Shall we send a patrol or hold our position?",
+      "note": "Select orders for the garrison.",
+      "primary": "Send a Patrol",
+      "secondary": "Hold Position",
+      "accent": "#8B4135",
+      "background": "frontier-background"
+    },
+    {
+      "id": "08-religion-dialog",
+      "character": "missionary",
+      "title": "MISSION REPORT",
+      "subtitle": "FAITH  /  COMMUNITY",
+      "body": "The mission sends word of its progress. Read the report before deciding our next course.",
+      "note": "Review the mission report.",
+      "primary": "Read Report",
+      "secondary": "Continue",
+      "accent": "#7B6949",
+      "background": "frontier-background"
+    },
+    {
+      "id": "09-trade-dialog",
+      "character": "merchant",
+      "title": "TRADE REPORT",
+      "subtitle": "COMMERCE  /  MARKET DISPATCH",
+      "body": "A merchant vessel has reached the harbor. Shall we inspect its cargo and review the offers?",
+      "note": "Review current goods and terms of trade.",
+      "primary": "Open Market",
+      "secondary": "Later",
+      "accent": "#806635",
+      "background": "europe-harbor-background"
+    }
+  ],
+  "copyPolicy": "All message bodies are fictional illustrative UI copy, not quotations or historical events. Choice labels demonstrate layout only; no game logic is implemented.",
+  "monarchyPolicy": "The royal asset is Philip IV of Spain in 1644 only. Do not assign it to England, France, the Dutch Republic, or other years without appropriate historical routing.",
+  "exportPolicy": {
+    "characters": "768x1024 RGBA, subject only",
+    "backgrounds": "1920x1080",
+    "screens": "1920x1080 presentation comps; sample UI copy baked in",
+    "combinedBlank": "1920x1080 RGBA board+character only",
+    "panels": "RGBA, no copy",
+    "overlays": "1920x1080 RGBA populated interface; reference only, use live text/buttons in Unity"
+  }
+}

@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -103,7 +103,7 @@ TextureImporter:
       name: Indentured_Servants_0
       rect:
         serializedVersion: 2
-        x: 242
+        x: 370
         y: 108
         width: 329
         height: 793

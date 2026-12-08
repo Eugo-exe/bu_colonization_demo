@@ -1,0 +1,1930 @@
+{
+  "title": "CHARTERED HORIZONS",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "origin": "top-left",
+    "units": "pixels"
+  },
+  "primary_screens": [
+    "01-europe-harbor",
+    "02-departure-splash",
+    "03-scout-dialog",
+    "04-naval-dialog",
+    "05-royal-dialog",
+    "06-colony-dialog",
+    "07-military-dialog",
+    "08-religion-dialog",
+    "09-trade-dialog",
+    "10-main-menu"
+  ],
+  "additional_screen": "05-royal-source-portrait-variant",
+  "character_count": 7,
+  "original_goods_count": 16,
+  "goods_hash_checks": [
+    {
+      "name": "01-corn.png",
+      "sha256": "12926de10342989eb008b73cd2c5af099c3dad685f6ca1d58ffc92c5130d2486",
+      "original_identical": true
+    },
+    {
+      "name": "02-sugar.png",
+      "sha256": "7e074c15dffbbd42dc08cc0d533b40f9e7a5aefed0eec934e66106ed0fd3e86f",
+      "original_identical": true
+    },
+    {
+      "name": "03-tobacco.png",
+      "sha256": "16fa4ece067d4ab3566c35241f7f5b0dd2e3c59e1ed371f256fff069de632c37",
+      "original_identical": true
+    },
+    {
+      "name": "04-cotton.png",
+      "sha256": "83cf3352b63c26308f107a32d2274edd9965ca73401b3efb683736edf9e8eb03",
+      "original_identical": true
+    },
+    {
+      "name": "05-furs.png",
+      "sha256": "dc0e36f9d43cb80c363b0c72e69e27191702b395975331913a69fc3ad4bac6a9",
+      "original_identical": true
+    },
+    {
+      "name": "06-lumber.png",
+      "sha256": "876f69d3b18e3d13dc49fc9a7a9bfb171f081297e100f99bc90854599db49231",
+      "original_identical": true
+    },
+    {
+      "name": "07-iron-ore.png",
+      "sha256": "04dda0f48b771b3a2f9523ceec420b39297fb96921e6d4d2b74ef928d0810195",
+      "original_identical": true
+    },
+    {
+      "name": "08-silver.png",
+      "sha256": "4d5b6860652f6fe8d7d0f2c465fe3e4ed97e8438619163e40d9d9158612cc4a5",
+      "original_identical": true
+    },
+    {
+      "name": "09-horse.png",
+      "sha256": "3ec0154103d8b84dda81bb3d0d2734ede163022129853b6141cc9ca629967a6f",
+      "original_identical": true
+    },
+    {
+      "name": "10-rum.png",
+      "sha256": "53cc848ff5cc63f96affcf2a9843e6c5735fa97b16a7487355d8803e0a0ae173",
+      "original_identical": true
+    },
+    {
+      "name": "11-cigar.png",
+      "sha256": "000f73ccf0ef165f8338944b34c30d143bbef96dd70cc781229495555feb21a0",
+      "original_identical": true
+    },
+    {
+      "name": "12-cloth.png",
+      "sha256": "e65399c1921fe0c624fc7d99781ce46de33bfbb59337b6366a94b2a1eda5bef0",
+      "original_identical": true
+    },
+    {
+      "name": "13-coat.png",
+      "sha256": "67e9257d7fc89d043bff010c90ee48a0c4e6d7b4e35628b5bc5208f7f02bde43",
+      "original_identical": true
+    },
+    {
+      "name": "14-trade-goods.png",
+      "sha256": "c55ff0822ebc34529f1b1edb205adb769edb070c50df00b443c6b78c6e29841f",
+      "original_identical": true
+    },
+    {
+      "name": "15-tools.png",
+      "sha256": "1489e8d7c6650487d6179508b4d582ef43608a0a6b2f160a8c7eab5618f2c4ec",
+      "original_identical": true
+    },
+    {
+      "name": "16-musket.png",
+      "sha256": "9b9e0d316d69b6cc47413d851b2c1457ebb462b9180cb0276446e37ad727e3f7",
+      "original_identical": true
+    }
+  ],
+  "files": [
+    {
+      "path": "backgrounds/departure-splash-background.png",
+      "bytes": 5819037,
+      "sha256": "d5956ba888086b5940c6e5b0f57153e652026e945e13d64103e73fdadd0d2a5b",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "backgrounds/europe-harbor-background.png",
+      "bytes": 5347019,
+      "sha256": "5aeb11050f915b600bbec34f8b342a8dbf93d0adc55b21388156dad8be15ad80",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "backgrounds/frontier-background.png",
+      "bytes": 6117931,
+      "sha256": "03ea24763f2e77de4940cc882e7e13ab2865c041353db809c4d9657832456caf",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "build-ui.ps1",
+      "bytes": 13554,
+      "sha256": "af7709f043bfdc19db1e2e46bb5c7d237864dab0d3a9798763d2c1a26fa459a6"
+    },
+    {
+      "path": "characters/colonist-woman.png",
+      "bytes": 1228534,
+      "sha256": "0a154d813e29aa80ed12a7b66d22d9cbefffa3504bf200bc66399f8523c82b48",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          33,
+          16,
+          735,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/king-philip-iv-1644.png",
+      "bytes": 1331532,
+      "sha256": "f624de62e8c02e9e80ca5715eb4633dc65f564a2fe81d3e178383184c5e379ed",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          22,
+          16,
+          746,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/merchant.png",
+      "bytes": 1117606,
+      "sha256": "7cc0ba5ff9ad854a191b8741e437a87d45794025a9a88cc74f1b928c26ad870d",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          56,
+          16,
+          712,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/military-officer.png",
+      "bytes": 1025274,
+      "sha256": "5bf97555334d335971db6d437d4853b6b2459f424f1bf8c7b61ad34dfdd3c42d",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          150,
+          16,
+          617,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/missionary.png",
+      "bytes": 1124501,
+      "sha256": "8167e7b6ba14b31a0d0d877df95f9a92116c2e3e60792b88c2d06578712027fc",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          89,
+          16,
+          679,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/naval-officer.png",
+      "bytes": 1179256,
+      "sha256": "06adacdddfe8f48bc4135f0600e120b8634af17c5e462cec28306d18ee499a44",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          57,
+          16,
+          711,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "characters/scout.png",
+      "bytes": 1232139,
+      "sha256": "31211ec51952488b9e0f94641c8f94b24d6508688ec31895624ca3e8a74fd192",
+      "image": {
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          24,
+          16,
+          743,
+          1008
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/03-scout-dialog.png",
+      "bytes": 2542829,
+      "sha256": "d77a7da27d3b6aa7b62be84f02075b2fe00e88655a3b7a8f9f9edc707a456c11",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          60,
+          62,
+          1860,
+          993
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/04-naval-dialog.png",
+      "bytes": 2406236,
+      "sha256": "8386a7058f2aa2c4def2bd3c5b75b75bad11526692dc5b1c55954aa5b24985b4",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          91,
+          63,
+          1860,
+          993
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/05-royal-dialog.png",
+      "bytes": 2486849,
+      "sha256": "4e1f219416029ad17d4bfe0c64e6273b08649b6210d1a08db57d28f060384de4",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          58,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/06-colony-dialog.png",
+      "bytes": 2544146,
+      "sha256": "ed45fe5ae194012ab3e82ec94f21b24ff0ce24d65d6750e0cd77260d8b0c48cc",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          68,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/07-military-dialog.png",
+      "bytes": 2343711,
+      "sha256": "360a331c32b40728f78784f902c70f5d964cf3429d2e00c5e57c3a0200c32d3f",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          178,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/08-religion-dialog.png",
+      "bytes": 2408225,
+      "sha256": "5200c0d4a869d16dcf7de63df40d6ef06dd5d8bfbe2490696beb599526004345",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          121,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "combined-blank/09-trade-dialog.png",
+      "bytes": 2373856,
+      "sha256": "4a917e129131453420f0aa7f3b128d87c79d793a5cf7f583e64158e19acdc9c9",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          90,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "dialog-ui-overview.png",
+      "bytes": 6968457,
+      "sha256": "5964c31f930f19f6c1584f4698eaaee9f93940ac2fc4313caa5dd3ec3b243b20",
+      "image": {
+        "width": 1640,
+        "height": 2540,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1640,
+          2540
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "goods-256/01-corn.png",
+      "bytes": 90066,
+      "sha256": "12926de10342989eb008b73cd2c5af099c3dad685f6ca1d58ffc92c5130d2486",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          27,
+          12,
+          245,
+          246
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/02-sugar.png",
+      "bytes": 67130,
+      "sha256": "7e074c15dffbbd42dc08cc0d533b40f9e7a5aefed0eec934e66106ed0fd3e86f",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          24,
+          34,
+          243,
+          227
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/03-tobacco.png",
+      "bytes": 73261,
+      "sha256": "16fa4ece067d4ab3566c35241f7f5b0dd2e3c59e1ed371f256fff069de632c37",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          32,
+          24,
+          236,
+          235
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/04-cotton.png",
+      "bytes": 78695,
+      "sha256": "83cf3352b63c26308f107a32d2274edd9965ca73401b3efb683736edf9e8eb03",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          23,
+          32,
+          240,
+          230
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/05-furs.png",
+      "bytes": 87706,
+      "sha256": "dc0e36f9d43cb80c363b0c72e69e27191702b395975331913a69fc3ad4bac6a9",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          43,
+          28,
+          217,
+          230
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/06-lumber.png",
+      "bytes": 79995,
+      "sha256": "876f69d3b18e3d13dc49fc9a7a9bfb171f081297e100f99bc90854599db49231",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          18,
+          50,
+          245,
+          223
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/07-iron-ore.png",
+      "bytes": 57671,
+      "sha256": "04dda0f48b771b3a2f9523ceec420b39297fb96921e6d4d2b74ef928d0810195",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          31,
+          61,
+          236,
+          204
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/08-silver.png",
+      "bytes": 82828,
+      "sha256": "4d5b6860652f6fe8d7d0f2c465fe3e4ed97e8438619163e40d9d9158612cc4a5",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          21,
+          45,
+          238,
+          216
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/09-horse.png",
+      "bytes": 70720,
+      "sha256": "3ec0154103d8b84dda81bb3d0d2734ede163022129853b6141cc9ca629967a6f",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          9,
+          24,
+          252,
+          232
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/10-rum.png",
+      "bytes": 73090,
+      "sha256": "53cc848ff5cc63f96affcf2a9843e6c5735fa97b16a7487355d8803e0a0ae173",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          50,
+          16,
+          206,
+          240
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/11-cigar.png",
+      "bytes": 63270,
+      "sha256": "000f73ccf0ef165f8338944b34c30d143bbef96dd70cc781229495555feb21a0",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          15,
+          67,
+          245,
+          201
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/12-cloth.png",
+      "bytes": 68063,
+      "sha256": "e65399c1921fe0c624fc7d99781ce46de33bfbb59337b6366a94b2a1eda5bef0",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          19,
+          54,
+          246,
+          216
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/13-coat.png",
+      "bytes": 105523,
+      "sha256": "67e9257d7fc89d043bff010c90ee48a0c4e6d7b4e35628b5bc5208f7f02bde43",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          28,
+          16,
+          228,
+          241
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/14-trade-goods.png",
+      "bytes": 101769,
+      "sha256": "c55ff0822ebc34529f1b1edb205adb769edb070c50df00b443c6b78c6e29841f",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          12,
+          43,
+          246,
+          221
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/15-tools.png",
+      "bytes": 57497,
+      "sha256": "1489e8d7c6650487d6179508b4d582ef43608a0a6b2f160a8c7eab5618f2c4ec",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          17,
+          19,
+          245,
+          234
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "goods-256/16-musket.png",
+      "bytes": 22752,
+      "sha256": "9b9e0d316d69b6cc47413d851b2c1457ebb462b9180cb0276446e37ad727e3f7",
+      "image": {
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          8,
+          21,
+          251,
+          237
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "HISTORICAL-REFERENCES.md",
+      "bytes": 5859,
+      "sha256": "d409b9ffbded47d624f86a32cd803ae37bc9358f90ba80a731fa7f808ca1b03a"
+    },
+    {
+      "path": "imagegen-prompts.json",
+      "bytes": 13778,
+      "sha256": "ff2f1a6d23fc6c8a6aa37007738d562e3d493c2012fd60817d6dd9c6fac39802"
+    },
+    {
+      "path": "native/colonist-woman.png",
+      "bytes": 2016736,
+      "sha256": "a63462d8059255dbb5c308f445086b8d9ded7566e1eae9245f4b04009af044e7",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          6,
+          1086,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/departure-splash-background.png",
+      "bytes": 2840983,
+      "sha256": "527e9a98ec49438fe91a281b934d60d278965e9141a3a8503265ac7c82f48225",
+      "image": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      }
+    },
+    {
+      "path": "native/dialog-board.png",
+      "bytes": 2382654,
+      "sha256": "47e26db74323dfe0bfde0a9c086c140ebcbc76a99f78de02c51e8ac60975f4c5",
+      "image": {
+        "width": 2061,
+        "height": 763,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          17,
+          2051,
+          740
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/europe-harbor-background.png",
+      "bytes": 2671128,
+      "sha256": "147233a9e43909a3c00d6ead02e36f60ef4500b93a365e6ab8203518554778f4",
+      "image": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      }
+    },
+    {
+      "path": "native/frontier-background.png",
+      "bytes": 3351304,
+      "sha256": "6fa12783df50132c42fecdac42faeddad637544882580d6b4ec045ddf6dc4dfd",
+      "image": {
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB"
+      }
+    },
+    {
+      "path": "native/king-philip-iv-1644.png",
+      "bytes": 2316691,
+      "sha256": "bf460e81ee558da2af8976ed52381b5fc177f607fbcea5959eff39eeb78c59d1",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1086,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/merchant.png",
+      "bytes": 1830299,
+      "sha256": "99ffee2ad719e20675d48952ccdf4dee0595beb5964433e90594bed6b05bdd8f",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          9,
+          1074,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/military-officer.png",
+      "bytes": 1577466,
+      "sha256": "69b0b292b8889e53c8496a0d7cd852a448d248597ec831705d1265bde47a37e3",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          17,
+          1070,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/missionary.png",
+      "bytes": 1805395,
+      "sha256": "f4e76c5c91e2ed81ef7c6e361c35b3ffbe6b00dfe742c0fbf4686a9bf8798c42",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          31,
+          11,
+          1082,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/naval-officer.png",
+      "bytes": 1981421,
+      "sha256": "7335a196f47de4195c4d931d2420ca277f6f32cf2abb98e43ce3ab22d517d33a",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          48,
+          23,
+          1072,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native/scout.png",
+      "bytes": 2186424,
+      "sha256": "f06c132c8e34beb8be9de930c1a56cfb013860b8ed65c4bcc9a7d8a3ca674c84",
+      "image": {
+        "width": 1086,
+        "height": 1448,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1086,
+          1448
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "native-metadata.json",
+      "bytes": 1754,
+      "sha256": "8ad6bd4bb60fd2537d1f7e14d5a47a35747ea217214022c0f98fc6b8d38afa04"
+    },
+    {
+      "path": "overlays/01-europe-harbor-ui.png",
+      "bytes": 256959,
+      "sha256": "87b7e0e275d146bbf60eaf6f7970b3e9c73ad9094e769547ac696dcd934f9149",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          241,
+          241,
+          248,
+          248
+        ]
+      }
+    },
+    {
+      "path": "overlays/02-departure-splash-ui.png",
+      "bytes": 21981,
+      "sha256": "f68b27a25527e52ae8c241264f3cb9cf1468bb5ed84e9857ad87245c0dc68a18",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          80,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          205,
+          205
+        ]
+      }
+    },
+    {
+      "path": "overlays/03-scout-dialog-ui.png",
+      "bytes": 2438794,
+      "sha256": "111ed80e7c0677e566fe7ea6a1b8f7df7718859039c03cd2ebb663a1f0f16197",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          60,
+          62,
+          1860,
+          993
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/04-naval-dialog-ui.png",
+      "bytes": 2303755,
+      "sha256": "c4296d69372e0a3d0b003a0d7cde95794aea1dcb5f8102b77e2c580789aee6af",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          91,
+          63,
+          1860,
+          993
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/05-royal-dialog-ui.png",
+      "bytes": 2381332,
+      "sha256": "48e0b8522a752fb694ad44e8a97e302357ddf0b19714060a5c89b9bdac87ece6",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          58,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/06-colony-dialog-ui.png",
+      "bytes": 2435338,
+      "sha256": "a19f94714b557ddb3732b56d6097f1afdaa790f09f32280cb9b689a50f4be0cb",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          68,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/07-military-dialog-ui.png",
+      "bytes": 2238737,
+      "sha256": "295a0a5e1fe0de52fd5aa4d099226da92fca68a709790da1a6ddc8423f0a0f27",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          178,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/08-religion-dialog-ui.png",
+      "bytes": 2302784,
+      "sha256": "2a2f7b684c21b1e9cac55533ae4ae372afa0540ef50e89a9f5cd7cb6ddb94b03",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          121,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/09-trade-dialog-ui.png",
+      "bytes": 2271116,
+      "sha256": "c6cb692171341b89e2e60a90e858f660c801feaf00b93ddd153d732235d87e90",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          90,
+          63,
+          1860,
+          994
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "overlays/10-main-menu-ui.png",
+      "bytes": 801071,
+      "sha256": "1ea05ed3a023a288245ba580ee6f559a5c43b33fde748de94703c2ed1c709f0a",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          1180,
+          135,
+          1830,
+          955
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "panels/button-primary.png",
+      "bytes": 643,
+      "sha256": "42b51f801acef689612f5ee1f0ff01e1af72064ec0550ae4543c270973445000",
+      "image": {
+        "width": 450,
+        "height": 80,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          2,
+          1,
+          448,
+          78
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "panels/button-secondary.png",
+      "bytes": 641,
+      "sha256": "5e1e7020b523034c228bc0d4634777ea3a6c8f85aafbe9032adfcb61cf2ad9df",
+      "image": {
+        "width": 450,
+        "height": 80,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          2,
+          1,
+          448,
+          78
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "panels/dialog-board-blank.png",
+      "bytes": 1358558,
+      "sha256": "3f2c15baaac8b774391ef4c693e20747883e55ae55e36822dfc5c02e0b2c31b5",
+      "image": {
+        "width": 1390,
+        "height": 560,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1390,
+          560
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "panels/menu-board-blank.png",
+      "bytes": 938274,
+      "sha256": "73f53c51742e6d9db02829dce93804ed9de840603950460b15ca54a5373598c7",
+      "image": {
+        "width": 650,
+        "height": 820,
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          650,
+          820
+        ],
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "bytes": 4404,
+      "sha256": "d1ed4ee45bf2996f1d9710d477165fb1915d93d5dc0b61ec9899b3eb24d053bf"
+    },
+    {
+      "path": "screens/01-europe-harbor.png",
+      "bytes": 3626789,
+      "sha256": "9aaa245be459ca5131e6ac23be2988b0ce72fefeac4cb7afdae7320c5601fe19",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/02-departure-splash.png",
+      "bytes": 5551766,
+      "sha256": "4476b0b88d1c7f75fc015e6df17b654c69fb0c7258b75fbbb653c2b3de846730",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/03-scout-dialog.png",
+      "bytes": 4642389,
+      "sha256": "df067aa05d48f5b49838ac1d4b29a39de85ee0fced72998d1ac75b0bd782520f",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/04-naval-dialog.png",
+      "bytes": 4318366,
+      "sha256": "4b6e38a7276daf4a3218686ee7463d25ce61a90dc7daa702abcd8ff36417307c",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/05-royal-dialog.png",
+      "bytes": 4810797,
+      "sha256": "cadc87059b9d463f4b8b442725062741ce9e8357218419ed8878629dd852408e",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/05-royal-source-portrait-variant.png",
+      "bytes": 4361891,
+      "sha256": "5a7cb4d81454d3402c71f5692e6aab9391ccd9575f397e6d2933816ac463ce5f",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/06-colony-dialog.png",
+      "bytes": 4729479,
+      "sha256": "e3c6d50290c913e57c62d1c21671e32bef83b4c5fb5680188af406a5fd22e54a",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/07-military-dialog.png",
+      "bytes": 4715320,
+      "sha256": "59b8c398cb7cfdd73e6f4236d2937e93c6f749bdb3550e4676b93399563db666",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/08-religion-dialog.png",
+      "bytes": 4627496,
+      "sha256": "f3fc4fb7309273db6a7b0c23db7c2b6bc84a5558d8a1ad6aaf9fab7c293fc84e",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/09-trade-dialog.png",
+      "bytes": 4302838,
+      "sha256": "f2fe94a881e7af468f1ed9c23634344706b57777f7f9657e27e4a9b9da103923",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "screens/10-main-menu.png",
+      "bytes": 4841581,
+      "sha256": "7f1daa1a187e9ee1195cfc6cf6f12fd44506982fae24a4b019af0d35a33cc03e",
+      "image": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "corner_alpha": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "path": "sources/philip-iv-1644.jpg",
+      "bytes": 6570451,
+      "sha256": "0e6a19a038451c003ec17408cb2e5cc366622e292669513822bc839208db8d5a",
+      "image": {
+        "width": 4860,
+        "height": 6352,
+        "mode": "RGB"
+      }
+    },
+    {
+      "path": "ui-layout.json",
+      "bytes": 6720,
+      "sha256": "0694851f104fd58fe4569a1d43403d3755f4a3a10ad3a1dc685bd5e6f9a54e0c"
+    },
+    {
+      "path": "UNITY-HANDOFF.md",
+      "bytes": 4134,
+      "sha256": "28a16c481a99bba174143e86fbb9a1e1932d1d22ba2d6e1b0b2bfec103b9af48"
+    },
+    {
+      "path": "verify-and-package.py",
+      "bytes": 6248,
+      "sha256": "f02dc3fa296e3c2e391019fa9a7f408d76f23551bcf848fc899abb880e3481bf"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Land unit integration verification
 
+This records the earlier 20-entry artwork checkpoint. The December integration preserves the newer lecture's 27 enum IDs and data assets; see [current changes and verification](docs/POLISH_VERIFICATION.md).
+
 Verified 14 October 2026 in the open `Assets/Scenes/Map01.unity` project through Coplay MCP, Unity **6000.3.26f1**. Scope: connect the 15 remaining land illustrations using the existing game structure, preserving starting units. This is not a standalone-build test or a reimport with the committed **6000.3.19f1** editor.
 
 ## Before and after

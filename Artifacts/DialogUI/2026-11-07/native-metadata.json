@@ -1,0 +1,130 @@
+{
+  "colonist-woman": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      65,
+      21,
+      1075,
+      1448
+    ]
+  },
+  "departure-splash-background": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_bbox": null
+  },
+  "dialog-board": {
+    "size": [
+      2061,
+      763
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      14,
+      23,
+      2048,
+      735
+    ]
+  },
+  "europe-harbor-background": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_bbox": null
+  },
+  "frontier-background": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_bbox": null
+  },
+  "king-philip-iv-1644": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      27,
+      6,
+      1079,
+      1448
+    ]
+  },
+  "merchant": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      75,
+      39,
+      1007,
+      1448
+    ]
+  },
+  "military-officer": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      1,
+      64,
+      653,
+      1448
+    ]
+  },
+  "missionary": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      97,
+      21,
+      946,
+      1448
+    ]
+  },
+  "naval-officer": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      73,
+      25,
+      1007,
+      1441
+    ]
+  },
+  "scout": {
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      38,
+      14,
+      1074,
+      1443
+    ]
+  }
+}

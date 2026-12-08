@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 005_ManOWar
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Man Of War
+  unitName: Man-O-War
   navalUnitType: 5
-  strength: 24
-  movePointMax: 6
+  strength: 6
+  movePointMax: 5
   visualRange: 1
   shipIcon: {fileID: 21300000, guid: 46a47acb102349eaba95cd7a19c5bcae, type: 3}
   armed: 1
   cargoHoldNum: 6
+  price: 12000

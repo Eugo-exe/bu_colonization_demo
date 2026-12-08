@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 128
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -103,10 +103,10 @@ TextureImporter:
       name: Frigate_0
       rect:
         serializedVersion: 2
-        x: 62
-        y: 47
-        width: 869
-        height: 954
+        x: 6
+        y: 5
+        width: 112
+        height: 121
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

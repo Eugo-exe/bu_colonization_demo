@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 128
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -103,10 +103,10 @@ TextureImporter:
       name: Merchantman_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 53
-        width: 1000
-        height: 966
+        x: 3
+        y: 6
+        width: 121
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

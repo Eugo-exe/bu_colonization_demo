@@ -37,13 +37,15 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (AssignmentPresentation.GuideOpen || (UIManager.instance != null && UIManager.instance.IsModalOpen)
+            || (DialogManager.instance != null && DialogManager.instance.HasBlockingDialog)) return;
         MoveByKB();
         ZoomInOut();
     }
 
     public void MoveByKB()
     {
-        moveValue = moveAction.ReadValue<Vector2>();
+        moveValue = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
         Vector3 dir = new Vector3(moveValue.x, moveValue.y, 0f);
 
         transform.position += dir * moveSpeed * Time.deltaTime;
@@ -51,12 +53,12 @@ public class CameraController : MonoBehaviour
 
     public void ZoomInOut()
     {
-        zoomValue = zoomAction.ReadValue<Vector2>();
+        zoomValue = zoomAction != null ? zoomAction.ReadValue<Vector2>() : Vector2.zero;
         zoomModifier = zoomValue.y * 0.05f;
 
-        if (Keyboard.current.zKey.isPressed)
+        if (Keyboard.current != null && Keyboard.current.zKey.isPressed)
             zoomModifier = -0.005f;
-        if (Keyboard.current.xKey.isPressed)
+        if (Keyboard.current != null && Keyboard.current.xKey.isPressed)
             zoomModifier = 0.005f;
 
         cam.orthographicSize += zoomModifier * zoomSpeed;

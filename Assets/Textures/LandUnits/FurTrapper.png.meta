@@ -43,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -109,7 +109,7 @@ TextureImporter:
       name: FurTrapper_0
       rect:
         serializedVersion: 2
-        x: 121
+        x: 249
         y: 94
         width: 453
         height: 792
@@ -131,7 +131,7 @@ TextureImporter:
       name: FurTrapper_1
       rect:
         serializedVersion: 2
-        x: 122
+        x: 250
         y: 463
         width: 8
         height: 14
@@ -153,7 +153,7 @@ TextureImporter:
       name: FurTrapper_2
       rect:
         serializedVersion: 2
-        x: 119
+        x: 247
         y: 449
         width: 9
         height: 11

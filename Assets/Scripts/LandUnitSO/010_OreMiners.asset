@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21eff75f97387564db5a12136276f7c8, type: 3}
   m_Name: 010_OreMiners
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
-  unitName: Ore Miner
+  unitName: Ore Miners
   landUnitType: 10
   strength: 1
   movePointMax: 3
@@ -21,3 +21,4 @@ MonoBehaviour:
   armed: 0
   hasMusket: 0
   hasHorse: 0
+  price: 1000

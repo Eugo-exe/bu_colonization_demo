@@ -1,0 +1,181 @@
+{
+  "tier": "starter",
+  "icons": [
+    {
+      "slot": 1,
+      "name": "Armory",
+      "function": "Tools → Musket",
+      "file": "icons-512/01-armory.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "0b7d1da824457e7751a948491215cce22e37cd553107f7f10234480ff8a7b48a"
+    },
+    {
+      "slot": 2,
+      "name": "Blacksmith's House",
+      "function": "Iron Ores → Tools",
+      "file": "icons-512/02-blacksmiths-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "7bceaebde6a68d29f3e2867518bba7385c554b5d9648895c6b009498d24503d6"
+    },
+    {
+      "slot": 3,
+      "name": "Carpenter's Shop",
+      "function": "Lumber → Hammers",
+      "file": "icons-512/03-carpenters-shop.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "11b98b4865dfc28dc127814ca6cac20afc95e2c2da2bbd43f69494f8e5c64751"
+    },
+    {
+      "slot": 4,
+      "name": "Church",
+      "function": "Produces Cross",
+      "file": "icons-512/04-church.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2a0800f9210f0306f1b350ac5f6e2193c20064caef6585b2b460a5a378466cff"
+    },
+    {
+      "slot": 5,
+      "name": "Dock",
+      "function": "Fishing and ship berthing",
+      "file": "icons-512/05-dock.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "f8e88bd924550820c18a210c0bca801bbda23544a77431cc8fc95b135bba96b3"
+    },
+    {
+      "slot": 6,
+      "name": "Fur Trader's House",
+      "function": "Fur → Coat",
+      "file": "icons-512/06-fur-traders-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9e4ab99c6e5af6fc9afe9e4748d781731926496d631a4880f5c903740b854c72"
+    },
+    {
+      "slot": 7,
+      "name": "Printing Press",
+      "function": "Increases Bell bonus",
+      "file": "icons-512/07-printing-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "38632fe4caee329ee4082c1615740a77c1f9f6f3223ba5458047b494f4bafa67"
+    },
+    {
+      "slot": 8,
+      "name": "Rum Distiller's House",
+      "function": "Sugar → Rum",
+      "file": "icons-512/08-rum-distillers-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "48648847062dad9994ed65c288773a2ebdddf6cfd51de75c762ca8426e09ab2f"
+    },
+    {
+      "slot": 9,
+      "name": "Schoolhouse",
+      "function": "Teaches basic professions",
+      "file": "icons-512/09-schoolhouse.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3ec409306ca577e364cdbc169b8311738dd965c294dfa13d91e4547fb65ec3b8"
+    },
+    {
+      "slot": 10,
+      "name": "Stable",
+      "function": "Produces Horses",
+      "file": "icons-512/10-stable.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c3789c63357c3dd3100dfc620daf3d07446260be16bcd06f36488d482a262b35"
+    },
+    {
+      "slot": 11,
+      "name": "Tobacconist's House",
+      "function": "Tobacco → Cigar",
+      "file": "icons-512/11-tobacconists-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9c272db36becf157f0c9109eb67421922583f6a0af1016a5df3674a279592fe2"
+    },
+    {
+      "slot": 12,
+      "name": "Townhall",
+      "function": "Produces Bell",
+      "file": "icons-512/12-townhall.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "5992a306c94f5a5d5f87f2c59ea5bf954c415277f197fd87935e9f5fa669267a"
+    },
+    {
+      "slot": 13,
+      "name": "Warehouse",
+      "function": "Adds 100 storage capacity",
+      "file": "icons-512/13-warehouse.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b32c3dda107f93b369e2077ab8a58c93e5ff467d99bc3403420a9f4a01fdd900"
+    },
+    {
+      "slot": 14,
+      "name": "Weaver's House",
+      "function": "Cotton → Clothes",
+      "file": "icons-512/14-weavers-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2b28723db4e7eef19b769b68a5f02c18e4a8cd098dff270cb3bffb165626ce9b"
+    },
+    {
+      "slot": 15,
+      "name": "Stockade",
+      "function": "Defends the town",
+      "file": "icons-512/15-stockade.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2716241540084896774cd528cb82163951554e0cdce4dc3fc1d705c1507c7c0c"
+    },
+    {
+      "slot": 16,
+      "name": "Custom House",
+      "function": "Collects taxes",
+      "file": "icons-512/16-custom-house.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "97eb6cdd30ce9360170c111974c4cb6edc6d0cafd2c9b243a7965fe360ab3c4f"
+    }
+  ]
+}

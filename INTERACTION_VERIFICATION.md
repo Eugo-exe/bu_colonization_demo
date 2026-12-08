@@ -1,5 +1,7 @@
 # Ship movement and grid verification
 
+These are historical October results. For the integration into the newer lecture project, see [current changes and verification](docs/POLISH_VERIFICATION.md); its connected-editor Play Mode checks pass 33/33, while native-input checks remain pending.
+
 Verified on 14 October 2026 in the open `Map01` scene using Unity 6000.3.26f1 and Coplay MCP. The latest change fixes the hex's incomplete click area and adds the user-approved movement grid/HUD to the existing UIManager. The Hex prefab's collider changes from a small rectangle to a full hexagon; its child hierarchy is preserved. Scene hierarchy, artwork references, unit stats, starting spawns and gameplay types are retained. Terrain/budget validation is shared between move execution and the overlay.
 
 ## Cause and fix

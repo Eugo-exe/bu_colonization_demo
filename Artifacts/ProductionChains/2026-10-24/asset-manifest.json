@@ -1,0 +1,1115 @@
+{
+  "generated_with": "Built-in Image Gen for two new goods and four matching profession variants; existing artwork reused for remaining assets",
+  "icons": [
+    {
+      "file": "goods-256/cigar.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46058,
+      "opaque_pixels": 18853,
+      "subject_bounds": [
+        15,
+        67,
+        244,
+        200
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "000f73ccf0ef165f8338944b34c30d143bbef96dd70cc781229495555feb21a0"
+    },
+    {
+      "file": "goods-256/clothes.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 41197,
+      "opaque_pixels": 23697,
+      "subject_bounds": [
+        19,
+        54,
+        245,
+        215
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "e65399c1921fe0c624fc7d99781ce46de33bfbb59337b6366a94b2a1eda5bef0"
+    },
+    {
+      "file": "goods-256/coat.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 34471,
+      "opaque_pixels": 29931,
+      "subject_bounds": [
+        28,
+        16,
+        227,
+        240
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "67e9257d7fc89d043bff010c90ee48a0c4e6d7b4e35628b5bc5208f7f02bde43"
+    },
+    {
+      "file": "goods-256/cotton.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 38901,
+      "opaque_pixels": 25700,
+      "subject_bounds": [
+        23,
+        33,
+        238,
+        229
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "83cf3352b63c26308f107a32d2274edd9965ca73401b3efb683736edf9e8eb03"
+    },
+    {
+      "file": "goods-256/fish.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 45713,
+      "opaque_pixels": 18882,
+      "subject_bounds": [
+        7,
+        45,
+        252,
+        223
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c83343b7572e1019880129a2e6c1e3c2a85549c216a97dd0ce3b3c338afcbfed"
+    },
+    {
+      "file": "goods-256/food.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 38754,
+      "opaque_pixels": 25839,
+      "subject_bounds": [
+        27,
+        12,
+        244,
+        244
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "12926de10342989eb008b73cd2c5af099c3dad685f6ca1d58ffc92c5130d2486"
+    },
+    {
+      "file": "goods-256/furs.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 39543,
+      "opaque_pixels": 25018,
+      "subject_bounds": [
+        43,
+        28,
+        216,
+        229
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "dc0e36f9d43cb80c363b0c72e69e27191702b395975331913a69fc3ad4bac6a9"
+    },
+    {
+      "file": "goods-256/hammer.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 47313,
+      "opaque_pixels": 17484,
+      "subject_bounds": [
+        24,
+        11,
+        242,
+        242
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "51968508e9a0042d7a78c935d6ba82d9ea8e71e8f6a6953849aa3ccbb8bd7525"
+    },
+    {
+      "file": "goods-256/iron-ore.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 47060,
+      "opaque_pixels": 17878,
+      "subject_bounds": [
+        31,
+        61,
+        235,
+        203
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "04dda0f48b771b3a2f9523ceec420b39297fb96921e6d4d2b74ef928d0810195"
+    },
+    {
+      "file": "goods-256/lumber.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 40755,
+      "opaque_pixels": 24095,
+      "subject_bounds": [
+        18,
+        50,
+        244,
+        222
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "876f69d3b18e3d13dc49fc9a7a9bfb171f081297e100f99bc90854599db49231"
+    },
+    {
+      "file": "goods-256/musket.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 59420,
+      "opaque_pixels": 5319,
+      "subject_bounds": [
+        8,
+        21,
+        250,
+        236
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9b9e0d316d69b6cc47413d851b2c1457ebb462b9180cb0276446e37ad727e3f7"
+    },
+    {
+      "file": "goods-256/rum.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 42525,
+      "opaque_pixels": 22348,
+      "subject_bounds": [
+        50,
+        16,
+        205,
+        239
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "53cc848ff5cc63f96affcf2a9843e6c5735fa97b16a7487355d8803e0a0ae173"
+    },
+    {
+      "file": "goods-256/sugar.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46989,
+      "opaque_pixels": 17738,
+      "subject_bounds": [
+        25,
+        34,
+        242,
+        226
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7e074c15dffbbd42dc08cc0d533b40f9e7a5aefed0eec934e66106ed0fd3e86f"
+    },
+    {
+      "file": "goods-256/tobacco.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 43500,
+      "opaque_pixels": 21347,
+      "subject_bounds": [
+        33,
+        25,
+        235,
+        234
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "16fa4ece067d4ab3566c35241f7f5b0dd2e3c59e1ed371f256fff069de632c37"
+    },
+    {
+      "file": "goods-256/tools.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 49338,
+      "opaque_pixels": 14929,
+      "subject_bounds": [
+        17,
+        19,
+        244,
+        233
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "1489e8d7c6650487d6179508b4d582ef43608a0a6b2f160a8c7eab5618f2c4ec"
+    },
+    {
+      "file": "units-256/blacksmith.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46705,
+      "opaque_pixels": 17779,
+      "subject_bounds": [
+        44,
+        9,
+        210,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "1ad4324a46b07c49505119a53aafecd008f8935766219e77b46d48221e694bf5"
+    },
+    {
+      "file": "units-256/carpenter.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 48375,
+      "opaque_pixels": 16202,
+      "subject_bounds": [
+        64,
+        9,
+        191,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "496e1054b8ac27099f728273b52041474e9bfeb47c6b6803da83485aa12bb950"
+    },
+    {
+      "file": "units-256/cotton-planter.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 47972,
+      "opaque_pixels": 16736,
+      "subject_bounds": [
+        69,
+        9,
+        185,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "ba6090643e4201d2aa8d51f625f8488b6cd728a37cf0904b5acb061c5d8f1f2e"
+    },
+    {
+      "file": "units-256/farmer.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 45622,
+      "opaque_pixels": 18692,
+      "subject_bounds": [
+        56,
+        9,
+        199,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "41f0730b9662d37e08f7f02f4f5382691663174ca356404b381b0ccdd40ab4ed"
+    },
+    {
+      "file": "units-256/fisherman.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46057,
+      "opaque_pixels": 18593,
+      "subject_bounds": [
+        62,
+        9,
+        192,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c033167a8d6fdbcb2b30693c0dfd197f4161374e3715aaf796b9f4246df524ec"
+    },
+    {
+      "file": "units-256/fur-trader.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 49193,
+      "opaque_pixels": 15452,
+      "subject_bounds": [
+        68,
+        9,
+        186,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "45e26c5c21e6f36d5295291d0319163e513581d46df3bbc62c3edfd6e21fea52"
+    },
+    {
+      "file": "units-256/fur-trapper.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46797,
+      "opaque_pixels": 17872,
+      "subject_bounds": [
+        64,
+        9,
+        190,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "b4e35d5270a572c26c9198fa7197b5112d23b3b52b8b86ab8c11c874d2b9dceb"
+    },
+    {
+      "file": "units-256/gunsmith.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 47321,
+      "opaque_pixels": 17012,
+      "subject_bounds": [
+        23,
+        9,
+        232,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "97c1996cbe0c1a73c9ed916d3f576da38235cdb5fbef394fe5a7e198ec976330"
+    },
+    {
+      "file": "units-256/lumberjack.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 47343,
+      "opaque_pixels": 17149,
+      "subject_bounds": [
+        61,
+        9,
+        194,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "421178ce38cb8f7b429978f1b012a49cd620984bea10698bc0b00e4886c32284"
+    },
+    {
+      "file": "units-256/ore-miner.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46481,
+      "opaque_pixels": 18112,
+      "subject_bounds": [
+        61,
+        9,
+        194,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7f6a2b37151e90841d2a80dd95e92a46a6ec74d47d38abc8a57b94360701dd16"
+    },
+    {
+      "file": "units-256/rum-distiller.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 50684,
+      "opaque_pixels": 13894,
+      "subject_bounds": [
+        71,
+        17,
+        196,
+        238
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "53c0c3ec8a4cc4291902ed9c0f409c883149b1e4b5515508ae2a66036aef675a"
+    },
+    {
+      "file": "units-256/sugar-planter.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 50877,
+      "opaque_pixels": 13434,
+      "subject_bounds": [
+        79,
+        12,
+        199,
+        240
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "d0936a537d6c996869e9d5a03cb0e053878e92dfbde55b6ef9250f32244e95c9"
+    },
+    {
+      "file": "units-256/tobacco-planter.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 48943,
+      "opaque_pixels": 15567,
+      "subject_bounds": [
+        59,
+        10,
+        203,
+        240
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "bda12b4e31581d650d30b71c01d48608d430b266c0162b63085f422783712ade"
+    },
+    {
+      "file": "units-256/tobacconist.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 50827,
+      "opaque_pixels": 13746,
+      "subject_bounds": [
+        62,
+        10,
+        185,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7e3d2c761314e454ed55596c1d40c437f6829e6d005381ea75f9327bc6fe0086"
+    },
+    {
+      "file": "units-256/weaver.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 46756,
+      "opaque_pixels": 17926,
+      "subject_bounds": [
+        73,
+        9,
+        181,
+        246
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "a1fe6e2ee8c95c9afbdac96fc5edbfb46e69e331438a3d32dca345085bad7ece"
+    },
+    {
+      "file": "terrain-256/boreal-forest.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "3c32d32388e121f40982771f440da71b3430621adc4b958c8c09e7b712feb26c"
+    },
+    {
+      "file": "terrain-256/conifer-forest.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "2b01b5050ee6c2cca890ffaf8a354895b5425be92535f865c22d0a97115f10af"
+    },
+    {
+      "file": "terrain-256/mountains.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "e1d9aa93621cfc4d0dc4cddcfc84d6c8bd0fe4e078f67e67e60146fa4d477bf8"
+    },
+    {
+      "file": "terrain-256/ocean-with-fish.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9e1c7f30b901168c37ce3f9765f14d78357ee6e5917a39499e5f4e6a9a485b06"
+    },
+    {
+      "file": "terrain-256/plain.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "1e38ad37256049f5555dd6dd6fe9668ed3482f3afc534356a3e43d5764e3321e"
+    },
+    {
+      "file": "terrain-256/prairie.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "ffccd96583dfe96373402633a1334fe1ed176ffc949fb986c237f84b304225e8"
+    },
+    {
+      "file": "terrain-256/savanna.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "46b210c0721a211ba03836d485cb5e132071fb308af82f82188072865107c1e2"
+    },
+    {
+      "file": "terrain-256/swamp.png",
+      "width": 256,
+      "height": 256,
+      "transparent_pixels": 23006,
+      "opaque_pixels": 41790,
+      "subject_bounds": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "933a970d03bc0f01fa8f199a1e0e7ba37eb83f49f75b8ef38a6ca02038b4ebdf"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "goods",
+      "id": "food",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\01-corn.png",
+      "file": "goods-256/food.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "sugar",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\02-sugar.png",
+      "file": "goods-256/sugar.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "tobacco",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\03-tobacco.png",
+      "file": "goods-256/tobacco.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "cotton",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\04-cotton.png",
+      "file": "goods-256/cotton.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "furs",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\05-furs.png",
+      "file": "goods-256/furs.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "lumber",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\06-lumber.png",
+      "file": "goods-256/lumber.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "iron-ore",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\07-iron-ore.png",
+      "file": "goods-256/iron-ore.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "rum",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\10-rum.png",
+      "file": "goods-256/rum.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "cigar",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\11-cigar.png",
+      "file": "goods-256/cigar.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "clothes",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\12-cloth.png",
+      "file": "goods-256/clothes.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "coat",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\13-coat.png",
+      "file": "goods-256/coat.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "tools",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\15-tools.png",
+      "file": "goods-256/tools.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "goods",
+      "id": "musket",
+      "source": "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\resource-icons\\256\\16-musket.png",
+      "file": "goods-256/musket.png",
+      "operation": "Byte-identical reuse of previous 256px resource icon"
+    },
+    {
+      "kind": "units",
+      "id": "farmer",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Farmer.png",
+      "file": "units-256/farmer.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "fisherman",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Fisherman.png",
+      "file": "units-256/fisherman.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "cotton-planter",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\CottonPlanter.png",
+      "file": "units-256/cotton-planter.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "fur-trapper",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\FurTrapper.png",
+      "file": "units-256/fur-trapper.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "ore-miner",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\OreMiner.png",
+      "file": "units-256/ore-miner.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "lumberjack",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Lumberjack.png",
+      "file": "units-256/lumberjack.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "weaver",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\CottonWeaver.png",
+      "file": "units-256/weaver.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "fur-trader",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\FurTrader.png",
+      "file": "units-256/fur-trader.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "blacksmith",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Blacksmith.png",
+      "file": "units-256/blacksmith.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "gunsmith",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Gunsmith.png",
+      "file": "units-256/gunsmith.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "units",
+      "id": "carpenter",
+      "source": "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Carpenter.png",
+      "file": "units-256/carpenter.png",
+      "operation": "Byte-identical reuse of original AssignmentArtwork unit"
+    },
+    {
+      "kind": "goods",
+      "id": "hammer",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-ec8f5baf-3384-4f27-a295-f352cb8cecfe.png",
+      "file": "goods-256/hammer.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "goods",
+      "id": "fish",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-88c7faf6-0e22-470a-9004-b89ef71cd685.png",
+      "file": "goods-256/fish.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "units",
+      "id": "sugar-planter",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-93ea4bdd-f92a-45af-8d78-e91bab5c1e43.png",
+      "file": "units-256/sugar-planter.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "units",
+      "id": "tobacco-planter",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-fb0a0b70-8d9a-4a87-b105-bccaed8d19f7.png",
+      "file": "units-256/tobacco-planter.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "units",
+      "id": "rum-distiller",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-5543d121-eec7-4d6f-a383-3f5505f7f4d8.png",
+      "file": "units-256/rum-distiller.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "units",
+      "id": "tobacconist",
+      "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\exec-a5255588-21dc-48f3-8470-096423c9bb6a.png",
+      "file": "units-256/tobacconist.png",
+      "operation": "Built-in Image Gen with original assignment art references; mechanical 256px PNG export"
+    },
+    {
+      "kind": "terrain",
+      "id": "prairie",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide7-image11.png",
+      "file": "terrain-256/prairie.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "ocean-with-fish",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide3-image5.png",
+      "file": "terrain-256/ocean-with-fish.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "swamp",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide17-image26.png",
+      "file": "terrain-256/swamp.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "plain",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide11-image17.png",
+      "file": "terrain-256/plain.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "savanna",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide9-image14.png",
+      "file": "terrain-256/savanna.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "boreal-forest",
+      "source": "Original assignment PPTX embedded image: forest_terrain_database-slide9-image14.png",
+      "file": "terrain-256/boreal-forest.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "mountains",
+      "source": "Original assignment PPTX embedded image: terrain_database_topdown_v3-slide23-image35.png",
+      "file": "terrain-256/mountains.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    },
+    {
+      "kind": "terrain",
+      "id": "conifer-forest",
+      "source": "Original assignment PPTX embedded image: forest_terrain_database-slide1-image2.png",
+      "file": "terrain-256/conifer-forest.png",
+      "operation": "Original texture reused with existing HexDark alpha footprint, cropped from the original 256x384 grid canvas and exported with clear margins; no generated terrain replacement"
+    }
+  ],
+  "chains": [
+    {
+      "id": "01-farming",
+      "file": "chains/01-farming.png",
+      "width": 944,
+      "height": 416,
+      "nodes": 3,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.7",
+      "raw_output": 10,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "02-fishing",
+      "file": "chains/02-fishing.png",
+      "width": 944,
+      "height": 416,
+      "nodes": 3,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.3",
+      "raw_output": 8,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "03-sugar-rum",
+      "file": "chains/03-sugar-rum.png",
+      "width": 1568,
+      "height": 416,
+      "nodes": 5,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.17",
+      "raw_output": 2,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "04-tobacco-cigar",
+      "file": "chains/04-tobacco-cigar.png",
+      "width": 1568,
+      "height": 416,
+      "nodes": 5,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, pp.11,21; Plain and Hills tie at 3, Plain selected for open farmland",
+      "raw_output": 6,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "05-cotton-clothes",
+      "file": "chains/05-cotton-clothes.png",
+      "width": 1568,
+      "height": 416,
+      "nodes": 5,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.9",
+      "raw_output": 8,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "06-furs-coats",
+      "file": "chains/06-furs-coats.png",
+      "width": 1568,
+      "height": 416,
+      "nodes": 5,
+      "source": "forest_terrain_week3_Passakorn.pdf, p.9; proposed assignment ratings",
+      "raw_output": 10,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "07-ore-tools-musket",
+      "file": "chains/07-ore-tools-musket.png",
+      "width": 2192,
+      "height": 416,
+      "nodes": 7,
+      "source": "week2TerrainVerแก้01_Passakorn_1660700418.pdf, p.23",
+      "raw_output": 10,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    },
+    {
+      "id": "08-lumber-hammer",
+      "file": "chains/08-lumber-hammer.png",
+      "width": 1568,
+      "height": 416,
+      "nodes": 5,
+      "source": "forest_terrain_week3_Passakorn.pdf, p.1; proposed assignment ratings",
+      "raw_output": 10,
+      "processing_quantities": "Not specified by assignment; no numeric conversion rates invented"
+    }
+  ]
+}

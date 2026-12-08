@@ -60,7 +60,7 @@ public partial class UIManager
         var gm = GameManager.instance;
         var cam = Camera.main;
         if (Event.current.type != EventType.Repaint || gm == null || cam == null
-            || gm.CurUnit == null || gm.CurUnit.CurHex == null || townPanel.activeSelf)
+            || gm.CurUnit == null || gm.CurUnit.CurHex == null || !gm.CanIssueMapOrders)
             return;
 
         EnsureMovementOverlayStyles();

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "europe-harbor-background",
+    "transparent": false,
+    "refs": [
+      "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\town-panel\\town-panel-english-1920x1080.png"
+    ],
+    "prompt": "Use case: ui-mockup / historical-scene. A full-screen 1920x1080 landscape hand-painted background for the existing SeriousGame European port trading screen. Image1 is the established wood/parchment colonial game STYLE reference only; produce a scene, not its UI. Eye-level elevated view along a modest Northern European timber wharf and gabled merchant waterfront circa1630-1650. Calm dark teal blue harbor covers lower two thirds and the left half. Warm plaster, red brick, timber gabled houses and warehouses cluster on the RIGHT THIRD of the shoreline. Rope bollards, wooden pier and a few cargo crates in right foreground. Atmospheric pale warm blue sky occupies upper40 percent, far harbor entrance visible on left horizon with one low masonry beacon. Golden early morning light, quiet believable harbor, restrained painted naturalism matching existing game assets. Keep left and central water calm with generous readable open areas for UI overlays. No large foreground ship, no UI frames, labels, symbols, title, words, modern equipment, cranes or fantasy structures. Fullbleed16:9, exactly1920x1080 requested. No border."
+  },
+  {
+    "id": "dialog-board",
+    "transparent": true,
+    "refs": [
+      "C:\\Users\\ADMIN\\.codex\\visualizations\\2026\\10\\24\\01a16d97-2b22-7011-91cc-5a0ce79c9a63\\town-panel\\town-panel-english-1920x1080.png"
+    ],
+    "prompt": "Use case: ui-mockup. Generate one standalone reusable game dialog board in the exact visual family of the provided historical colony TownPanel. A very WIDE horizontal rectangular panel, overall ratio 2.7:1, requested1620x600, on genuinely transparent surroundings. Thin solid aged dark walnut timber outer frame, restrained antique brass corner brackets and a fine gold inner rule. Top18 percent is a flat dark walnut title ribbon. Lower82 percent is quiet warm ivory parchment, very low detail, completely empty to hold readable text and buttons added by the game. Consistent front-on FLAT ORTHOGRAPHIC UI, no perspective, no hanging ropes, no environmental scene, no characters, no elaborate scroll curls. The entire board fills the horizontal canvas with only a narrow transparent outer margin. No writing, no emblems, no labels, no fake letters, no buttons, no diagrams, no symbols, no watermark. Exact clean rectangular geometry, crisp high-quality frame, spacious uninterrupted parchment interior. Preserve existing UI wood/brass colors."
+  },
+  {
+    "id": "scout",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Scout.png"
+    ],
+    "prompt": "Use case: identity-preserve and style-transfer. Image1 is the EXISTING APPROVED mounted Scout unit. Make a large DIALOG PORTRAIT of the SAME recognizable man, removing the horse from this portrait composition. Preserve his narrow dark moustache, dark medium hair, broad worn brown felt hat, olive green work coat/jerkin over linen collar, brown leather belts and his established painted cream-edged game style. Framed from hat to upper thighs, turned slightly to the viewer's RIGHT toward the message box. He holds a folded simple unlettered survey map low and gestures with an open hand as if reporting a coastline. Circa1600-1650 contextual illustration. Anatomically coherent adult hands. High-detail hand-painted historical game portrait, warm natural light, muted colors, fine dark contours and subtle cream silhouette rim matching source. Genuine transparent alpha, vertical3:4, whole hat and both hands inside canvas with padding. No background, horse, telescope, binoculars, text, badges, flags, epaulettes or modern costume. No text panel."
+  },
+  {
+    "id": "naval-officer",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Soldier.png",
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\FreeColonist.png"
+    ],
+    "prompt": "Use case: stylized-concept. Create a NEW naval officer dialog character consistent with the supplied painted historical Unit references. Early-to-mid seventeenth-century European ship captain circa1630-1650, an adult weathered man about45, short brown-grey hair and short beard, serious alert expression. Plain dark navy/charcoal wool doublet with restrained simple buttons, broad plain white linen falling collar, brown leather baldric, soft dark broad-brimmed felt hat. Hold a rolled unlettered sea chart low and a simple pair of brass navigation dividers, calm reporting gesture. These props identify navigation. No later standardized navy uniform, no gold shoulder epaulettes, no bicorne, no powdered wig, no military medals, no modern insignia. Knees-up portrait facing slightly right, whole hat and both hands fully in frame. Warm hand-painted naturalistic texture, thin dark outlines and gentle cream silhouette edge like references. Genuine transparent alpha canvas vertical3:4, clean margins, no scene, dialog panel, wording, logos, flags or watermark."
+  },
+  {
+    "id": "colonist-woman",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Farmer.png",
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\CottonPlanter.png"
+    ],
+    "prompt": "Use case: stylized-concept. Design a NEW female Colonist town-news dialog portrait in the exact hand-painted style of these existing women units. A practical adult woman about35 with brown hair entirely gathered under a simple white linen coif, cream linen blouse with modest neckline, muted russet-red bodice and brown skirt, plain off-white apron and a narrow key ring at waist. Friendly capable town steward reporting news, one hand holding a plain folded unlettered town notice and other open toward the dialog. Circa1600-1650 contextual costume consistent with source, not Victorian. Frame hat/head to upper thighs, three-quarter facing to viewer's right, both hands visible. Warm earthy tones, crisp fine dark contours and soft cream silhouette rim. Genuinely transparent alpha background vertical3:4. No hoe, basket of wheat, modern glasses, flags, jewelry, text panel, lettering, scene or watermark. Keep margin around head and hands."
+  },
+  {
+    "id": "military-officer",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Soldier.png"
+    ],
+    "prompt": "Use case: identity-preserve and style-transfer. This existing Soldier unit is the character identity and costume authority. Enlarge into a knees-up dialog portrait of the SAME recognizable bearded man, preserving his brown broad-brimmed hat, rust-red short coat/jerkin, white linen collar, brown leather cartridge belt, dark breeches and wood-stock long gun. He holds the long gun nearly upright close to his outside LEFT shoulder so it stays out of the space to his right used for the dialog. Calm serious military report pose, slightly facing viewer's right. Preserve the old unit's seventeenth-century contextual painted style and color, dark contour and soft cream silhouette rim. Whole head, hat and both hands visible, the weapon visible enough to identify. Genuinely transparent alpha vertical3:4 with clean margins. No added flags, medals, gold epaulettes, modern weapons, campaign map, scene, words or dialog panel."
+  },
+  {
+    "id": "missionary",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\Missionary.png"
+    ],
+    "prompt": "Use case: identity-preserve and style-transfer. The source is the EXISTING Missionary unit. Create a large knees-up DIALOG PORTRAIT of the SAME older Franciscan man, preserving his receding grey hair and tonsure-like appearance, deeply lined kind face, plain brown hooded habit, simple knotted rope cord and modest wooden cross held in his hand. Slight three-quarter turn toward viewer's right, gentle earnest reporting expression, other hand open in explanation. Match the hand-painted historical unit's muted earth palette, fine dark contour and cream silhouette edge exactly. Head and both hands fully in frame. Genuine transparent alpha vertical3:4 with margins. No gold bishop regalia, mitre, fantasy magic, halo, flags, lettering, scenery, text board or watermark."
+  },
+  {
+    "id": "merchant",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\FurTrader.png",
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\LandUnits\\FreeColonist.png"
+    ],
+    "prompt": "Use case: identity-preserve and style-transfer. Use the EXISTING Fur Trader in image1 as the identity/style basis for a GENERAL TRADE advisor dialog portrait. Same moustached middle-aged man, dark broad-brimmed felt hat, deep burgundy doublet/coat with plain white falling collar, brown leather belt. Replace the bulky fur bundle with a small unlettered trade ledger held low and a modest cloth coin purse. Open right hand as if discussing a fair offer, slightly turned toward viewer's right. Reference2 reinforces the unit family's painterly style only. Knees-up portrait, whole head and both hands visible, circa1600-1650 contextual clothing, finely painted warm earthy naturalism, thin dark contours, subtle cream silhouette rim. Genuinely transparent alpha vertical3:4, clear padding. No signs, emblems, flags, powdered wig, top hat, fantasy jewels, backdrop, lettering or dialog panel."
+  },
+  {
+    "id": "departure-splash-background",
+    "transparent": false,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Artifacts\\DialogUI\\2026-11-07\\native\\europe-harbor-background.png",
+      "D:\\For studdies\\bu_colonization_demo\\Assets\\Textures\\AssignmentArtwork\\NavalUnits\\Caravel.png"
+    ],
+    "prompt": "Edit reference image 1 into the DEPARTURE SPLASH for the same serious historical colony strategy game. Preserve the same harbor geography, gabled waterfront buildings, dock, crates, lighthouse, camera, daylight and hand-painted art style. Add one handsome wooden early seventeenth-century merchant sailing ship in the open water center-left, leaving the right-hand pier and sailing toward the harbor mouth at far left. Three masts, plausible square and lateen canvas rig, pale furled/unfurling sails, working ropes, wood hull; reference 2 is project style reference, not an exact technical blueprint. Ship is large enough to read, entirely visible, occupies middle/lower left 45% of composition. Very slight wake, hopeful expedition mood. No modern items, no steamship, no UI, no text, no heraldry or flags. Leave upper left sky clean for an English game title. Wide 16:9 full bleed 1920 x 1080 landscape background."
+  },
+  {
+    "id": "king-philip-iv-1644",
+    "transparent": true,
+    "refs": [
+      "D:\\For studdies\\bu_colonization_demo\\Artifacts\\DialogUI\\2026-11-07\\sources\\philip-iv-1644.jpg",
+      "D:\\For studdies\\bu_colonization_demo\\Artifacts\\DialogUI\\2026-11-07\\native\\scout.png"
+    ],
+    "prompt": "Create a transparent-background dialogue character portrait for a serious historical colony game. Reference 1 is the authentic Velazquez portrait of King Philip IV of Spain, painted in 1644, age about 39. Preserve his specific recognisable narrow face, long Habsburg jaw, pale complexion, side-parted brown hair of the actual portrait, upturned moustache and small lower-lip beard. Faithfully follow the portrait's EXACT red-and-silver embroidered military dress, short red cape, broad white lace-edged falling collar, silver sleeves, sash, and slim command baton. No invented crown, no wig, no epaulettes, no medals, no modern ceremonial uniform, no fantasy armor. Show head to upper thighs, entire head and hands visible, facing slightly toward viewer's right. One hand rests naturally on command baton, the other holds the black broad-brimmed hat as the source does. Keep identifiable historical costume details, no invented royal insignia. Rendering only should match hand-painted warm parchment-edge strategy game asset style of reference 2: controlled brushwork, realistic proportions, thin pale warm contour, readable silhouette, no card, no frame, no text. Isolated subject only, real alpha transparency. Vertical 3:4 high resolution."
+  },
+  {
+    "id": "frontier-background",
+    "prompt": "Create a hand-painted 16:9 historical colony strategy game backdrop, 1920x1080. Early seventeenth century North American coastal frontier landscape, generic place without claiming a named real site. Wide elevated view across temperate woodland and broad winding river, a small modest European timber settlement with simple timber cottages and a low wooden palisade only in the far middle-right distance, distant coast at right horizon. Lush but natural moss green, warm parchment sunlight, muted teal water, earth browns. Lower foreground grass/rocks, rich calm atmospheric depth. Reference 1 is the project's existing Town Panel art direction, reference 2 its character style. High-quality cohesive painterly game illustration, readable at screen scale. The center and lower-right will sit behind a dialogue card, keep it visually quiet. No characters, no text, no UI, no invented tribal symbolism, no modern architecture, no guns, no flags, no fantasy. This is a dialogue staging background, not a navigable game map."
+  }
+]

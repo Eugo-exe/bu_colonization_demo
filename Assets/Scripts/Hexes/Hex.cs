@@ -114,7 +114,6 @@ public class Hex : MonoBehaviour, IPointerClickHandler
     public int YieldID { get { return yieldId; } set { yieldId = value; } }
 
     private GameManager gameMgr;
-    private bool fogOfWarEnabled;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -147,8 +146,6 @@ public class Hex : MonoBehaviour, IPointerClickHandler
         this.y = y;
         this.pos = pos;
         this.gameMgr = gameMgr;
-        // Preserve the prefab's fog setting for the all-visible assignment map.
-        fogOfWarEnabled = fogSprite.gameObject.activeSelf || darkSprite.gameObject.activeSelf;
 
         hexText.text = $"{x},{y}";
 
@@ -206,12 +203,12 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     private void ToggleFog(bool flag)
     {
-        fogSprite.gameObject.SetActive(fogOfWarEnabled && flag);
+        fogSprite.gameObject.SetActive(flag);
     }
 
     private void ToggleDark(bool flag)
     {
-        darkSprite.gameObject.SetActive(fogOfWarEnabled && flag);
+        darkSprite.gameObject.SetActive(flag);
     }
 
     public void DiscoverHex()
@@ -225,27 +222,38 @@ public class Hex : MonoBehaviour, IPointerClickHandler
     {
         ToggleFog(true);
         ToggleDark(false);
-        visible = !fogOfWarEnabled;
+        visible = false;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!gameMgr.CanIssueMapOrders || gameMgr.CurUnit == null) return;
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (gameMgr.CurUnit == null)
-                return;
-
             //Debug.Log($"Right Click-Hex:{x}, {y}");
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, this))
             {
                 //Debug.Log("Adjacent-True");
-                gameMgr.CurUnit.PrepareMoveToHex(this);
+
+                Unit target = 
+                    HexCalculator.CheckIfThisHexHasOtherFactionUnit(this, gameMgr.CurUnit.Faction);
+                
+                if (target != null)
+                {
+                    if (target.Faction.AtPeaceWithPlayer == false)//normal attack
+                        gameMgr.CurUnit.AttackUnit(target.CurHex, target);
+                    else//declare war
+                        gameMgr.ToAttackNationAtPeace(target);
+                }
+                else
+                    gameMgr.CurUnit.PrepareMoveToHex(this);
             }
         }
     }
 
     public void ClearForest()
     {
+        if (hasForest) moveCost = Mathf.Max(1, moveCost - 1);
         hasForest = false;
         forestSprite.gameObject.SetActive(false);
     }

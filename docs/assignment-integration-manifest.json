@@ -1,0 +1,424 @@
+{
+  "exports": [
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/01-armory.png",
+      "asset": "Assets/Resources/Assignment/Buildings/01-armory.png",
+      "sha256": "0b7d1da824457e7751a948491215cce22e37cd553107f7f10234480ff8a7b48a"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/02-blacksmiths-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/02-blacksmiths-house.png",
+      "sha256": "7bceaebde6a68d29f3e2867518bba7385c554b5d9648895c6b009498d24503d6"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/03-carpenters-shop.png",
+      "asset": "Assets/Resources/Assignment/Buildings/03-carpenters-shop.png",
+      "sha256": "11b98b4865dfc28dc127814ca6cac20afc95e2c2da2bbd43f69494f8e5c64751"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/04-church.png",
+      "asset": "Assets/Resources/Assignment/Buildings/04-church.png",
+      "sha256": "2a0800f9210f0306f1b350ac5f6e2193c20064caef6585b2b460a5a378466cff"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/05-dock.png",
+      "asset": "Assets/Resources/Assignment/Buildings/05-dock.png",
+      "sha256": "f8e88bd924550820c18a210c0bca801bbda23544a77431cc8fc95b135bba96b3"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/06-fur-traders-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/06-fur-traders-house.png",
+      "sha256": "9e4ab99c6e5af6fc9afe9e4748d781731926496d631a4880f5c903740b854c72"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/07-printing-press.png",
+      "asset": "Assets/Resources/Assignment/Buildings/07-printing-press.png",
+      "sha256": "38632fe4caee329ee4082c1615740a77c1f9f6f3223ba5458047b494f4bafa67"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/08-rum-distillers-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/08-rum-distillers-house.png",
+      "sha256": "48648847062dad9994ed65c288773a2ebdddf6cfd51de75c762ca8426e09ab2f"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/09-schoolhouse.png",
+      "asset": "Assets/Resources/Assignment/Buildings/09-schoolhouse.png",
+      "sha256": "3ec409306ca577e364cdbc169b8311738dd965c294dfa13d91e4547fb65ec3b8"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/10-stable.png",
+      "asset": "Assets/Resources/Assignment/Buildings/10-stable.png",
+      "sha256": "c3789c63357c3dd3100dfc620daf3d07446260be16bcd06f36488d482a262b35"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/11-tobacconists-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/11-tobacconists-house.png",
+      "sha256": "9c272db36becf157f0c9109eb67421922583f6a0af1016a5df3674a279592fe2"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/12-townhall.png",
+      "asset": "Assets/Resources/Assignment/Buildings/12-townhall.png",
+      "sha256": "5992a306c94f5a5d5f87f2c59ea5bf954c415277f197fd87935e9f5fa669267a"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/13-warehouse.png",
+      "asset": "Assets/Resources/Assignment/Buildings/13-warehouse.png",
+      "sha256": "b32c3dda107f93b369e2077ab8a58c93e5ff467d99bc3403420a9f4a01fdd900"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/14-weavers-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/14-weavers-house.png",
+      "sha256": "2b28723db4e7eef19b769b68a5f02c18e4a8cd098dff270cb3bffb165626ce9b"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/15-stockade.png",
+      "asset": "Assets/Resources/Assignment/Buildings/15-stockade.png",
+      "sha256": "2716241540084896774cd528cb82163951554e0cdce4dc3fc1d705c1507c7c0c"
+    },
+    {
+      "source": "Artifacts/BuildingIcons/2026-11-06/icons-512/16-custom-house.png",
+      "asset": "Assets/Resources/Assignment/Buildings/16-custom-house.png",
+      "sha256": "97eb6cdd30ce9360170c111974c4cb6edc6d0cafd2c9b243a7965fe360ab3c4f"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/cigar.png",
+      "asset": "Assets/Resources/Assignment/Goods/cigar.png",
+      "sha256": "000f73ccf0ef165f8338944b34c30d143bbef96dd70cc781229495555feb21a0"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/clothes.png",
+      "asset": "Assets/Resources/Assignment/Goods/clothes.png",
+      "sha256": "e65399c1921fe0c624fc7d99781ce46de33bfbb59337b6366a94b2a1eda5bef0"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/coat.png",
+      "asset": "Assets/Resources/Assignment/Goods/coat.png",
+      "sha256": "67e9257d7fc89d043bff010c90ee48a0c4e6d7b4e35628b5bc5208f7f02bde43"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/cotton.png",
+      "asset": "Assets/Resources/Assignment/Goods/cotton.png",
+      "sha256": "83cf3352b63c26308f107a32d2274edd9965ca73401b3efb683736edf9e8eb03"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/fish.png",
+      "asset": "Assets/Resources/Assignment/Goods/fish.png",
+      "sha256": "c83343b7572e1019880129a2e6c1e3c2a85549c216a97dd0ce3b3c338afcbfed"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/food.png",
+      "asset": "Assets/Resources/Assignment/Goods/food.png",
+      "sha256": "12926de10342989eb008b73cd2c5af099c3dad685f6ca1d58ffc92c5130d2486"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/furs.png",
+      "asset": "Assets/Resources/Assignment/Goods/furs.png",
+      "sha256": "dc0e36f9d43cb80c363b0c72e69e27191702b395975331913a69fc3ad4bac6a9"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/hammer.png",
+      "asset": "Assets/Resources/Assignment/Goods/hammer.png",
+      "sha256": "51968508e9a0042d7a78c935d6ba82d9ea8e71e8f6a6953849aa3ccbb8bd7525"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/iron-ore.png",
+      "asset": "Assets/Resources/Assignment/Goods/iron-ore.png",
+      "sha256": "04dda0f48b771b3a2f9523ceec420b39297fb96921e6d4d2b74ef928d0810195"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/lumber.png",
+      "asset": "Assets/Resources/Assignment/Goods/lumber.png",
+      "sha256": "876f69d3b18e3d13dc49fc9a7a9bfb171f081297e100f99bc90854599db49231"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/musket.png",
+      "asset": "Assets/Resources/Assignment/Goods/musket.png",
+      "sha256": "9b9e0d316d69b6cc47413d851b2c1457ebb462b9180cb0276446e37ad727e3f7"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/rum.png",
+      "asset": "Assets/Resources/Assignment/Goods/rum.png",
+      "sha256": "53cc848ff5cc63f96affcf2a9843e6c5735fa97b16a7487355d8803e0a0ae173"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/sugar.png",
+      "asset": "Assets/Resources/Assignment/Goods/sugar.png",
+      "sha256": "7e074c15dffbbd42dc08cc0d533b40f9e7a5aefed0eec934e66106ed0fd3e86f"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/tobacco.png",
+      "asset": "Assets/Resources/Assignment/Goods/tobacco.png",
+      "sha256": "16fa4ece067d4ab3566c35241f7f5b0dd2e3c59e1ed371f256fff069de632c37"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/goods-256/tools.png",
+      "asset": "Assets/Resources/Assignment/Goods/tools.png",
+      "sha256": "1489e8d7c6650487d6179508b4d582ef43608a0a6b2f160a8c7eab5618f2c4ec"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/01-farming.png",
+      "asset": "Assets/Resources/Assignment/Chains/01-farming.png",
+      "sha256": "a681003752f6fa902c2d4ee4aacf9eec1bd1710636eea7c8018c64e9ef96350b"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/02-fishing.png",
+      "asset": "Assets/Resources/Assignment/Chains/02-fishing.png",
+      "sha256": "da35668cd1ca0e8e9313baf8e736224bb85084506b61737c94855cd7d924c6c6"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/03-sugar-rum.png",
+      "asset": "Assets/Resources/Assignment/Chains/03-sugar-rum.png",
+      "sha256": "a71a591066ffdafba6e2d868773da205c828775e39747bce7d608f73d58e04ca"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/04-tobacco-cigar.png",
+      "asset": "Assets/Resources/Assignment/Chains/04-tobacco-cigar.png",
+      "sha256": "5b2fc892be91ff367d04d3d45790b930305bf32b4bc8a8a6003d54e8caf4d0c8"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/05-cotton-clothes.png",
+      "asset": "Assets/Resources/Assignment/Chains/05-cotton-clothes.png",
+      "sha256": "86efe506dafd6eeab453ac65cc25a19f93d27e8cc6f1672e4a969783082b245a"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/06-furs-coats.png",
+      "asset": "Assets/Resources/Assignment/Chains/06-furs-coats.png",
+      "sha256": "ebb43d48d291b183cc6c0f89170da58e1f7ad80411ffdd6b67446d24679532a9"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/07-ore-tools-musket.png",
+      "asset": "Assets/Resources/Assignment/Chains/07-ore-tools-musket.png",
+      "sha256": "f2fa824a0d5c5b74baff67fbebae5ca8d3a5fb48979724a2b35aee5720db47a9"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/chains/08-lumber-hammer.png",
+      "asset": "Assets/Resources/Assignment/Chains/08-lumber-hammer.png",
+      "sha256": "c8e9228cac0c62d8fa0dc14821a3beae6ff5c778726f108dc7e5086781efcd9b"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/blacksmith.png",
+      "asset": "Assets/Resources/Assignment/Occupations/blacksmith.png",
+      "sha256": "1ad4324a46b07c49505119a53aafecd008f8935766219e77b46d48221e694bf5"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/carpenter.png",
+      "asset": "Assets/Resources/Assignment/Occupations/carpenter.png",
+      "sha256": "496e1054b8ac27099f728273b52041474e9bfeb47c6b6803da83485aa12bb950"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/cotton-planter.png",
+      "asset": "Assets/Resources/Assignment/Occupations/cotton-planter.png",
+      "sha256": "ba6090643e4201d2aa8d51f625f8488b6cd728a37cf0904b5acb061c5d8f1f2e"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/farmer.png",
+      "asset": "Assets/Resources/Assignment/Occupations/farmer.png",
+      "sha256": "41f0730b9662d37e08f7f02f4f5382691663174ca356404b381b0ccdd40ab4ed"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/fisherman.png",
+      "asset": "Assets/Resources/Assignment/Occupations/fisherman.png",
+      "sha256": "c033167a8d6fdbcb2b30693c0dfd197f4161374e3715aaf796b9f4246df524ec"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/fur-trader.png",
+      "asset": "Assets/Resources/Assignment/Occupations/fur-trader.png",
+      "sha256": "45e26c5c21e6f36d5295291d0319163e513581d46df3bbc62c3edfd6e21fea52"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/fur-trapper.png",
+      "asset": "Assets/Resources/Assignment/Occupations/fur-trapper.png",
+      "sha256": "b4e35d5270a572c26c9198fa7197b5112d23b3b52b8b86ab8c11c874d2b9dceb"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/gunsmith.png",
+      "asset": "Assets/Resources/Assignment/Occupations/gunsmith.png",
+      "sha256": "97c1996cbe0c1a73c9ed916d3f576da38235cdb5fbef394fe5a7e198ec976330"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/lumberjack.png",
+      "asset": "Assets/Resources/Assignment/Occupations/lumberjack.png",
+      "sha256": "421178ce38cb8f7b429978f1b012a49cd620984bea10698bc0b00e4886c32284"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/ore-miner.png",
+      "asset": "Assets/Resources/Assignment/Occupations/ore-miner.png",
+      "sha256": "7f6a2b37151e90841d2a80dd95e92a46a6ec74d47d38abc8a57b94360701dd16"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/rum-distiller.png",
+      "asset": "Assets/Resources/Assignment/Occupations/rum-distiller.png",
+      "sha256": "53c0c3ec8a4cc4291902ed9c0f409c883149b1e4b5515508ae2a66036aef675a"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/sugar-planter.png",
+      "asset": "Assets/Resources/Assignment/Occupations/sugar-planter.png",
+      "sha256": "d0936a537d6c996869e9d5a03cb0e053878e92dfbde55b6ef9250f32244e95c9"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/tobacco-planter.png",
+      "asset": "Assets/Resources/Assignment/Occupations/tobacco-planter.png",
+      "sha256": "bda12b4e31581d650d30b71c01d48608d430b266c0162b63085f422783712ade"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/tobacconist.png",
+      "asset": "Assets/Resources/Assignment/Occupations/tobacconist.png",
+      "sha256": "7e3d2c761314e454ed55596c1d40c437f6829e6d005381ea75f9327bc6fe0086"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/units-256/weaver.png",
+      "asset": "Assets/Resources/Assignment/Occupations/weaver.png",
+      "sha256": "a1fe6e2ee8c95c9afbdac96fc5edbfb46e69e331438a3d32dca345085bad7ece"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/boreal-forest.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/boreal-forest.png",
+      "sha256": "3c32d32388e121f40982771f440da71b3430621adc4b958c8c09e7b712feb26c"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/conifer-forest.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/conifer-forest.png",
+      "sha256": "2b01b5050ee6c2cca890ffaf8a354895b5425be92535f865c22d0a97115f10af"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/mountains.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/mountains.png",
+      "sha256": "e1d9aa93621cfc4d0dc4cddcfc84d6c8bd0fe4e078f67e67e60146fa4d477bf8"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/ocean-with-fish.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/ocean-with-fish.png",
+      "sha256": "9e1c7f30b901168c37ce3f9765f14d78357ee6e5917a39499e5f4e6a9a485b06"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/plain.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/plain.png",
+      "sha256": "1e38ad37256049f5555dd6dd6fe9668ed3482f3afc534356a3e43d5764e3321e"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/prairie.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/prairie.png",
+      "sha256": "ffccd96583dfe96373402633a1334fe1ed176ffc949fb986c237f84b304225e8"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/savanna.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/savanna.png",
+      "sha256": "46b210c0721a211ba03836d485cb5e132071fb308af82f82188072865107c1e2"
+    },
+    {
+      "source": "Artifacts/ProductionChains/2026-10-24/terrain-256/swamp.png",
+      "asset": "Assets/Resources/Assignment/TerrainStudies/swamp.png",
+      "sha256": "933a970d03bc0f01fa8f199a1e0e7ba37eb83f49f75b8ef38a6ca02038b4ebdf"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/backgrounds/departure-splash-background.png",
+      "asset": "Assets/Resources/Assignment/Backgrounds/departure-splash-background.png",
+      "sha256": "d5956ba888086b5940c6e5b0f57153e652026e945e13d64103e73fdadd0d2a5b"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/backgrounds/europe-harbor-background.png",
+      "asset": "Assets/Resources/Assignment/Backgrounds/europe-harbor-background.png",
+      "sha256": "5aeb11050f915b600bbec34f8b342a8dbf93d0adc55b21388156dad8be15ad80"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/backgrounds/frontier-background.png",
+      "asset": "Assets/Resources/Assignment/Backgrounds/frontier-background.png",
+      "sha256": "03ea24763f2e77de4940cc882e7e13ab2865c041353db809c4d9657832456caf"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/colonist-woman.png",
+      "asset": "Assets/Resources/Assignment/Characters/colonist-woman.png",
+      "sha256": "0a154d813e29aa80ed12a7b66d22d9cbefffa3504bf200bc66399f8523c82b48"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/king-philip-iv-1644.png",
+      "asset": "Assets/Resources/Assignment/Characters/king-philip-iv-1644.png",
+      "sha256": "f624de62e8c02e9e80ca5715eb4633dc65f564a2fe81d3e178383184c5e379ed"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/merchant.png",
+      "asset": "Assets/Resources/Assignment/Characters/merchant.png",
+      "sha256": "7cc0ba5ff9ad854a191b8741e437a87d45794025a9a88cc74f1b928c26ad870d"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/military-officer.png",
+      "asset": "Assets/Resources/Assignment/Characters/military-officer.png",
+      "sha256": "5bf97555334d335971db6d437d4853b6b2459f424f1bf8c7b61ad34dfdd3c42d"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/missionary.png",
+      "asset": "Assets/Resources/Assignment/Characters/missionary.png",
+      "sha256": "8167e7b6ba14b31a0d0d877df95f9a92116c2e3e60792b88c2d06578712027fc"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/naval-officer.png",
+      "asset": "Assets/Resources/Assignment/Characters/naval-officer.png",
+      "sha256": "06adacdddfe8f48bc4135f0600e120b8634af17c5e462cec28306d18ee499a44"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/characters/scout.png",
+      "asset": "Assets/Resources/Assignment/Characters/scout.png",
+      "sha256": "31211ec51952488b9e0f94641c8f94b24d6508688ec31895624ca3e8a74fd192"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/panels/button-primary.png",
+      "asset": "Assets/Resources/Assignment/Panels/button-primary.png",
+      "sha256": "42b51f801acef689612f5ee1f0ff01e1af72064ec0550ae4543c270973445000"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/panels/button-secondary.png",
+      "asset": "Assets/Resources/Assignment/Panels/button-secondary.png",
+      "sha256": "5e1e7020b523034c228bc0d4634777ea3a6c8f85aafbe9032adfcb61cf2ad9df"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/panels/dialog-board-blank.png",
+      "asset": "Assets/Resources/Assignment/Panels/dialog-board-blank.png",
+      "sha256": "3f2c15baaac8b774391ef4c693e20747883e55ae55e36822dfc5c02e0b2c31b5"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/panels/menu-board-blank.png",
+      "asset": "Assets/Resources/Assignment/Panels/menu-board-blank.png",
+      "sha256": "73f53c51742e6d9db02829dce93804ed9de840603950460b15ca54a5373598c7"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/goods-256/08-silver.png",
+      "asset": "Assets/Resources/Assignment/Goods/silver.png",
+      "sha256": "4d5b6860652f6fe8d7d0f2c465fe3e4ed97e8438619163e40d9d9158612cc4a5"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/goods-256/09-horse.png",
+      "asset": "Assets/Resources/Assignment/Goods/horse.png",
+      "sha256": "3ec0154103d8b84dda81bb3d0d2734ede163022129853b6141cc9ca629967a6f"
+    },
+    {
+      "source": "Artifacts/DialogUI/2026-11-07/goods-256/14-trade-goods.png",
+      "asset": "Assets/Resources/Assignment/Goods/trade-goods.png",
+      "sha256": "c55ff0822ebc34529f1b1edb205adb769edb070c50df00b443c6b78c6e29841f"
+    }
+  ],
+  "landCatalogCount": 27,
+  "notes": "Lecture enum IDs retained. Silver miners, ranchers and firebrand preachers reuse the closest retained occupation illustration. Food/fish share resource 0. Processing diagrams describe chains, not additional production rates.",
+  "generated": [
+    {
+      "asset": "Assets/Resources/Assignment/Characters/faction-envoys.png",
+      "sha256": "e8bc2a0b9efc19075fc4fa224b76792d6f55565b38e27336005d9f2a322e8a9e",
+      "type": "4x4 multiple sprite atlas; 13 populated cells",
+      "portraits": [
+        "England",
+        "France",
+        "Spain",
+        "Netherland",
+        "Portugal",
+        "Sioux",
+        "Tupi",
+        "Iroquois",
+        "Apache",
+        "Aztec",
+        "Huron",
+        "Maya",
+        "Inca"
+      ],
+      "note": "Fictional game representatives; not portraits of named historical rulers or claims of verified historic dress."
+    }
+  ]
+}

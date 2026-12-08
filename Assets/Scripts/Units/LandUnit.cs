@@ -3,27 +3,33 @@ using UnityEngine.InputSystem;
 
 public enum LandUnitType
 {
-    // Keep serialized IDs stable when adding assignment artwork.
-    FreeColonists = 0,
-    VeteranSoldiers = 1,
-    HardyPioneers = 2,
-    PlainIndians = 3,
-    TropicalIndians = 4,
-    SeasonedScouts = 5,
-    Farmers = 6,
-    Fishermen = 7,
-    Lumberjacks = 8,
-    Carpenters = 9,
-    OreMiners = 10,
-    Blacksmiths = 11,
-    FurTrappers = 12,
-    FurTraders = 13,
-    CottonPlanters = 14,
-    CottonWeavers = 15,
-    Missionaries = 16,
-    Statesmen = 17,
-    Gunsmiths = 18,
-    Criminals = 19
+    FreeColonists,
+    VeteranSoldiers,
+    HardyPioneers,
+    PlainIndians,
+    TropicalIndians,
+    SeasonedScouts,
+    Farmers,
+    Fishermen,
+    Lumberjacks,
+    Carpenters,
+    OreMiners,
+    Blacksmiths,
+    SugarPlanters,
+    TobaccoPlanters,
+    CottonPlanters,
+    FurTrappers,
+    SilverMiners,
+    Ranchers,
+    RumDistillers,
+    Tobacconists,
+    CottonWeavers,
+    FurTraders,
+    Missionaries,
+    FirebrandPreachers,
+    Statesmen,
+    Gunsmiths,
+    PettyCriminals
 }
 
 public class LandUnit : Unit
@@ -71,6 +77,8 @@ public class LandUnit : Unit
     {
         base.Update();
 
+        if (Keyboard.current == null || !gameMgr.CanIssueMapOrders) return;
+
         if (Keyboard.current.bKey.wasPressedThisFrame)
         {
             if (this == gameMgr.CurUnit)
@@ -84,9 +92,10 @@ public class LandUnit : Unit
         }
     }
 
-    public void UnitInit(GameManager gameMgr, Faction fact, LandUnitData data)
+    public void UnitInit(GameManager gameMgr, UIManager uiMgr, Faction fact, LandUnitData data)
     {
         base.gameMgr = gameMgr;
+        base.uiMgr = uiMgr;
         faction = fact;
         flagSprite.sprite = fact.ShieldIcon;
 
@@ -124,7 +133,11 @@ public class LandUnit : Unit
 
     public void ClearingLand()
     {
+        if (!gameMgr.CanIssueMapOrders || isMoving || curHex == null || unitStatus == UnitStatus.OnBoard) return;
         if (unitStatus == UnitStatus.Clearing)
+            return;
+
+        if (landUnitType != LandUnitType.HardyPioneers)
             return;
 
         if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains
@@ -137,17 +150,24 @@ public class LandUnit : Unit
         {
             //warning not enough tools
             Debug.Log("Not enough tools");
+            uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
         }
         else
         {
+            Debug.Log("Clearing");
             unitStatus = UnitStatus.Clearing;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
     public void BuildSettlement()
     {
+        if (!gameMgr.CanIssueMapOrders || isMoving || curHex == null || unitStatus == UnitStatus.OnBoard) return;
         if (unitStatus == UnitStatus.Building || curHex.HasTown)
+            return;
+
+        if (landUnitType != LandUnitType.HardyPioneers)
             return;
 
         Debug.Log("Build Settlement");
@@ -156,30 +176,37 @@ public class LandUnit : Unit
         {
             //warning has to be cleared land
             Debug.Log("Must be on Cleared Land");
+            uiMgr.ShowColonyClearLandText();
         }
         else if (toolsNum < 20)
         {
             //warning not enough tools
             Debug.Log("Not enough tools");
+            uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
+        }
+        else if (gameMgr.CheckIfAroundHexHasTown(curHex))
+        {
+            Debug.Log("Must not be next to another town or village");
+            uiMgr.ShowColonyHasOtherTownAroundText();
         }
         else
         {
+            Debug.Log("Building");
             unitStatus = UnitStatus.Building;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
-    public override bool CanMoveToHex(Hex targetHex)
+    public override bool CanMoveToHex(Hex target)
     {
-        return base.CanMoveToHex(targetHex)
-            && (targetHex.HexType != HexType.Ocean || gameMgr.CheckIfHexHasOurShipToBoard(targetHex) != null);
+        return base.CanMoveToHex(target) && (target.HexType != HexType.Ocean
+            || gameMgr.CheckIfHexHasOurShipToBoard(target) != null);
     }
 
-    public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
+    public override void PrepareMoveToHex(Hex targetHex)
     {
-        if (!CanMoveToHex(targetHex))
-            return;
-
+        if (!CanMoveToHex(targetHex)) return;
         base.PrepareMoveToHex(targetHex);
         if (targetHex.HexType != HexType.Ocean && unitStatus == UnitStatus.OnBoard)
             MakeLandFall();
@@ -187,18 +214,26 @@ public class LandUnit : Unit
 
     public void BoardingShip(NavalUnit ship)
     {
-        ship.Passengers.Add(this);
+        if (!ship.Passengers.Contains(this)) ship.Passengers.Add(this);
         transportShip = ship;
         gameObject.transform.parent = ship.PassengerParent.transform;
         unitStatus = UnitStatus.OnBoard;
     }
 
-    protected override void StayOnHex(Hex hex)
+    public override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
 
+        if (destinationHex != null)
+            CheckMoveToDestination();
+
+        gameMgr.CheckUnmetFaction(this);
+
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckIfFirstTimeMakeLandfall(curHex);
+
         if (hex.HexType != HexType.Ocean)
-            return;
+            return; //after this will be boarding ship process
 
         //Check again if this ship can be boarded
         NavalUnit ship = gameMgr.CheckIfHexHasOurShipToBoard(hex);

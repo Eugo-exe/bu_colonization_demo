@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -103,9 +103,9 @@ TextureImporter:
       name: Soldiers_0
       rect:
         serializedVersion: 2
-        x: 185
+        x: 313
         y: 106
-        width: 583
+        width: 621
         height: 801
       alignment: 0
       pivot: {x: 0, y: 0}
