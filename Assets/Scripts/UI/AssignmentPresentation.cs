@@ -230,6 +230,9 @@ public partial class AssignmentPresentation : MonoBehaviour
             .FirstOrDefault(s => s.name == "England") : portrait == null ? null : Art("Characters/" + portrait);
         dialog.ApplyAssignmentArtwork(character,
             Art("Panels/dialog-board-blank"), Art("Panels/button-primary"), Art("Panels/button-secondary"));
+        // Copy fix for the saved King dialog button ("As you wish., Sire").
+        foreach (TMP_Text label in dialog.GetComponentsInChildren<TMP_Text>(true))
+            if (label.text.Contains("., ")) label.text = label.text.Replace("., ", ", ");
     }
 
     private void PopulateBuildings()

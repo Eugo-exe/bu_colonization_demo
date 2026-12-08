@@ -76,7 +76,7 @@ public class DialogManager : MonoBehaviour
     public void ToggleAiMoveDialog(bool flag)
     {
         if (flag)
-            dialogs[1].NotiText.text = ($"Year: {GameManager.instance.Year}\nAI is moving...");
+            dialogs[1].NotiText.text = ($"Year {GameManager.instance.Year}\nOther nations are moving...");
 
         dialogs[1].gameObject.SetActive(flag);
     }
@@ -168,8 +168,8 @@ public class DialogManager : MonoBehaviour
     public void ShowFirstKingQuestDialogText()
     {
         ToggleKingDialog(true);
-        string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
-            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
+        string text = "Establish a few colonies in the New World and sell these raw materials to our market: <color=yellow>Sugar</color>," +
+            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>. Sail west to find land.";
         dialogs[5].ShowNotiText(text);
     }
     #endregion
@@ -183,22 +183,22 @@ public class DialogManager : MonoBehaviour
     public void ShowColonyClearLandText()
     {
         ToggleColonyDialog(true);
-        string text = "You must build a settlement on cleared land or hill, not forest or mountain. Press <color=yellow>P</color> to clear forest.";
+        string text = "A settlement needs cleared land or hills, not forest or mountains. Press <color=yellow>P</color> (Clear forest) first, then end the turn.";
         dialogs[6].ShowNotiText(text);
     }
 
     public void ShowColonyNotEnoughToolsText(int n)
     {
         ToggleColonyDialog(true);
-        string text = $"You don't have enough tools. This unit currently has only <color=yellow>{n}</color> tools." +
-            $"You must have at least 20 tools. Buy more tools from Europe or get it from Blacksmith's house";
+        string text = $"Not enough tools. This unit has only <color=yellow>{n}</color> tools and needs at least " +
+            $"<color=yellow>20</color>. Buy more tools in Europe (press <color=yellow>E</color>) or make them in a Blacksmith's house.";
         dialogs[6].ShowNotiText(text);
     }
 
     public void ShowColonyHasOtherTownAround()
     {
         ToggleColonyDialog(true);
-        string text = $"You can't build a settlement next to another settlement or village.";
+        string text = $"Too close! A settlement can't be built next to another settlement or village. Move at least one more hex away.";
         dialogs[6].ShowNotiText(text);
     }
 

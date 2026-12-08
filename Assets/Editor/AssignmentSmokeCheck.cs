@@ -173,7 +173,7 @@ public static class AssignmentSmokeCheck
                 Check(!pioneer.IsMoving && pioneer.TransportShip == ship && pioneer.UnitStatus == UnitStatus.OnBoard,
                     "Zero-movement passenger remains aboard on rejected landing");
                 pioneer.MovePoint = 20;
-                CameraController.instance.MoveCamera(ship.transform.position);
+                CameraController.instance.SnapCamera(ship.transform.position); // MoveCamera now glides
                 Physics2D.SyncTransforms();
                 var ev = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Right,
                     position = Camera.main.WorldToScreenPoint(coast.Pos) };

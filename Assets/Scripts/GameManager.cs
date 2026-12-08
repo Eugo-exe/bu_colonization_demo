@@ -489,7 +489,7 @@ public class GameManager : MonoBehaviour
             return -1;
     }
 
-    private void SelectNextPlayerUnit()
+    public void SelectNextPlayerUnit() // public so the HUD NEXT UNIT button uses the same Tab logic
     {
         int current = FindIndexOfCurUnit();
         for (int offset = 1; offset <= playerFaction.Units.Count; offset++)

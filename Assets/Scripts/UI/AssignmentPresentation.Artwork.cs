@@ -172,18 +172,27 @@ public partial class AssignmentPresentation
         Place(board.rectTransform, new Vector2(0.55f, 0.14f), new Vector2(0.95f, 0.87f));
         board.preserveAspect = false;
         board.transform.SetAsFirstSibling();
+        bool newLand = panel.name == "NewLandPanel", landfall = panel.name == "LandFirstTimePanel";
         string title = panel.name == "KingsCommandPanel" ? "A NEW COMMISSION" : panel.name == "PrepareToLeavePanel" ? "PREPARE TO DEPART"
-            : panel.name == "LeftThePortPanel" ? "THE VOYAGE BEGINS" : "LAND ON THE HORIZON";
+            : panel.name == "LeftThePortPanel" ? "THE VOYAGE BEGINS" : newLand ? "LAND HO!" : landfall ? "THE NEW WORLD" : "LAND ON THE HORIZON";
+        // The two Manual event lines ("Sir, we have found a new land!" / "Land on the new world for the
+        // first time!") lead the body; the second sentence tells the player what to do next.
         string body = panel.name == "KingsCommandPanel" ? "You have been entrusted with an expedition. Explore, establish settlements and bring goods home through trade."
             : panel.name == "PrepareToLeavePanel" ? "Your ship and passengers are ready at the home port. Chart a course, find a coast and choose where your colony will begin."
-            : panel.name == "LeftThePortPanel" ? "Leave the home port and sail into the unknown. Coordinate your crew, watch your supplies and discover a place to settle."
+            : panel.name == "LeftThePortPanel" ? "Leave the home port and sail west into the unknown. Find a coast and choose where your first colony will stand."
+            : newLand ? "Sir, we have found a new land!\n<size=80%>Select a colonist with Tab, then right-click a land hex next to the ship to go ashore.</size>"
+            : landfall ? "We have landed on the New World for the first time!\n<size=80%>Next: move the Hardy Pioneers onto open land and build a colony (B).</size>"
             : "A new coast is within reach. Select a passenger with Tab, then right click an adjacent land hex to make landfall.";
         StoryText(panel, "Assignment story title", title, new Vector2(0.595f, 0.63f), new Vector2(0.905f, 0.77f), 40);
         StoryText(panel, "Assignment story body", body, new Vector2(0.595f, 0.34f), new Vector2(0.905f, 0.61f), 29);
+        // The lecture's original centred caption sat on top of the painting; the board now carries it.
+        foreach (TMP_Text caption in panel.GetComponentsInChildren<TMP_Text>(true))
+            if (caption.name == "Text (TMP)" && caption.GetComponentInParent<UnityEngine.UI.Button>() == null) caption.gameObject.SetActive(false);
+        string action = newLand ? "LAND HO!" : landfall ? "HURRAH!" : panel.name == "LeftThePortPanel" ? "SET SAIL" : "CONTINUE";
         foreach (UnityEngine.UI.Button button in panel.GetComponentsInChildren<UnityEngine.UI.Button>(true))
         {
             Place((RectTransform)button.transform, new Vector2(0.615f, 0.23f), new Vector2(0.89f, 0.31f));
-            foreach (TMP_Text text in button.GetComponentsInChildren<TMP_Text>(true)) text.text = "CONTINUE";
+            foreach (TMP_Text text in button.GetComponentsInChildren<TMP_Text>(true)) text.text = action;
         }
     }
 

@@ -91,6 +91,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [Header("Border")]
     [SerializeField]
     protected SpriteRenderer borderSprite;
+    public SpriteRenderer BorderSprite { get { return borderSprite; } }
 
     [Header("Status")]
     [SerializeField]

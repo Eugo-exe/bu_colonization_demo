@@ -201,6 +201,9 @@ public class Hex : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    // Undiscovered hexes still show the dark fog sprite.
+    public bool Discovered => darkSprite == null || !darkSprite.gameObject.activeSelf;
+
     private void ToggleFog(bool flag)
     {
         fogSprite.gameObject.SetActive(flag);

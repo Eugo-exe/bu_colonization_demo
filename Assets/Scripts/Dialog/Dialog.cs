@@ -210,7 +210,7 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
             notiText.text =
                 ($"<color=yellow>{winner.Faction.Nation} {winner.UnitName}</color> defeats " +
-                $"<color=yellow>{loser.Faction.Nation} {loser.UnitName}</color> ");
+                $"<color=yellow>{loser.Faction.Nation} {loser.UnitName}</color>.");
 
         if (btnYes != null)
             btnYes.gameObject.SetActive(false);
@@ -241,7 +241,7 @@ public class Dialog : MonoBehaviour
                     $"We propose a <color=yellow>peace treaty</color>. Do you agree?");
             else
                 notiText.text =
-                    ($"The <color=yellow>{faction.Nation}</color> tribe welcomes you." +
+                    ($"The <color=yellow>{faction.Nation}</color> tribe welcomes you. " +
                     $"To celebrate our friendship, we generously offer you " +
                     $"the land you now occupy as a gift. Will you accept our treaty " +
                     $"and live with us in peace as brothers?");
@@ -370,7 +370,7 @@ public class Dialog : MonoBehaviour
         {
             notiText.text =
                 $"Due to religious unrest, <color=yellow>{unitName}</color> wants to immigrate to the new world. " +
-                $"They are waiting at your Europe home port. Press <color=yellow>E</color>.";
+                $"They are waiting at your home port in Europe. Press <color=yellow>E</color> to see them.";
         }
 
         if (btnYes != null)
@@ -392,8 +392,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                $"Press <color=yellow>Tab</color> to select other <color=yellow>Land Units</color>. " +
-                $"Then right click on land to make landfall.";
+                $"Press <color=yellow>Tab</color> to select a colonist on board, " +
+                $"then right-click a land hex next to the ship to make landfall.";
         }
 
         if (btnYes != null)
@@ -413,8 +413,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                $"Find a suitable clear land and press <color=yellow>B</color> to build a settlement. " +
-                $"You can press <color=yellow>P</color> to cut trees.";
+                $"Select the <color=yellow>Hardy Pioneers</color>, find open land and press <color=yellow>B</color> to build a settlement. " +
+                $"In forest, press <color=yellow>P</color> to clear the trees first. Both finish when you end the turn.";
         }
 
         if (btnYes != null)

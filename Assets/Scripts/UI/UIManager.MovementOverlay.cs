@@ -82,10 +82,12 @@ public partial class UIManager
             }
         }
 
+        // Destinations breathe gently so the eye finds them; the hovered one lights up.
+        float breathe = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f);
         foreach (Hex hex in destinations)
         {
             Rect rect = HexScreenRect(hex, cam, size);
-            DrawOverlayTexture(rect, movementHexFill, new Color(0.16f, 0.95f, 0.39f, hex == hovered ? 0.34f : 0.16f));
+            DrawOverlayTexture(rect, movementHexFill, new Color(0.16f, 0.95f, 0.39f, hex == hovered ? 0.36f : 0.11f + 0.08f * breathe));
             DrawHexOutline(hex, cam, size, ReachableColor, hex == hovered ? 3f : 2f, false);
             Vector2 center = ScreenGuiPoint(cam, hex.Pos);
             DrawOverlayTexture(new Rect(center.x - 10, center.y - 10, 20, 20), movementHexFill, new Color(0.03f, 0.12f, 0.1f, 0.94f));
