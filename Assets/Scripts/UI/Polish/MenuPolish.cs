@@ -12,6 +12,7 @@ public class MenuPolish : MonoBehaviour
 {
     private RectTransform title;
     private Toggle[] nationCards = new Toggle[0];
+    private int[] cardNations = new int[0];
     private Image[] glows = new Image[0];
 
     private IEnumerator Start()
@@ -70,33 +71,52 @@ public class MenuPolish : MonoBehaviour
         }
         foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include))
         {
+            if (button.gameObject.scene != gameObject.scene) continue;
             if (button.name != "StartGameButton" && button.name != "BackButton") continue;
             foreach (TMP_Text label in button.GetComponentsInChildren<TMP_Text>(true))
                 label.text = button.name == "StartGameButton" ? "START GAME" : "BACK";
+            // The lecture scene ships BACK with no click handler; it returns to the title screen
+            // (Manual, Week 8: MainMenu -> SelectNation). The chosen nation stays in Settings.
+            if (button.name == "BackButton" && button.onClick.GetPersistentEventCount() == 0)
+                button.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
         }
 
         nationCards = FindObjectsByType<Toggle>(FindObjectsInactive.Include)
             .Where(t => t.gameObject.scene == gameObject.scene)
             .OrderBy(t => t.transform.GetSiblingIndex()).ToArray();
         glows = new Image[nationCards.Length];
+        cardNations = new int[nationCards.Length];
         for (int i = 0; i < nationCards.Length; i++)
         {
             Transform existing = nationCards[i].transform.Find("Selection glow");
             Image glow = existing != null ? existing.GetComponent<Image>()
                 : PolishUI.Image(nationCards[i].transform, "Selection glow", PolishUI.Rounded, PolishUI.Gold);
-            PolishUI.Stretch(glow.rectTransform, -7f);
+            PolishUI.Stretch(glow.rectTransform, -9f);
             glow.transform.SetAsFirstSibling();
             glows[i] = glow;
+
+            TMP_Text label = nationCards[i].GetComponentsInChildren<TMP_Text>(true).FirstOrDefault(t => t.name.StartsWith("NationText"));
+            cardNations[i] = label != null && System.Enum.TryParse(label.text.Trim(), out Nation nation) ? (int)nation : -1;
         }
 
         // The lecture scene always starts with England's card ticked, even after returning from the
-        // map with another nation chosen. Keep the visible choice and Settings in step.
+        // map with another nation chosen. Tick the chosen nation through its own callback once.
         int wanted = Mathf.Clamp(Settings.playerNationId, 0, 4);
-        foreach (Toggle card in nationCards)
+        for (int i = 0; i < nationCards.Length; i++)
+            if (cardNations[i] == wanted && !nationCards[i].isOn) nationCards[i].isOn = true;
+    }
+
+    /// <summary>The cards' ToggleGroup lives on the "Scroll View" that the assignment layout hides, so
+    /// the toggles are no longer exclusive. Keep exactly one card ticked: the nation in Settings,
+    /// which the cards' own SelectEuropeNation callback sets. Visual state only, no callbacks.</summary>
+    private void SyncTickedCard()
+    {
+        int chosen = Settings.playerNationId;
+        for (int i = 0; i < nationCards.Length && i < cardNations.Length; i++)
         {
-            TMP_Text label = card.GetComponentsInChildren<TMP_Text>(true).FirstOrDefault(t => t.name.StartsWith("NationText"));
-            if (label == null || !System.Enum.TryParse(label.text.Trim(), out Nation nation)) continue;
-            if ((int)nation == wanted && !card.isOn) card.isOn = true;
+            if (nationCards[i] == null || cardNations[i] < 0) continue;
+            bool on = cardNations[i] == chosen;
+            if (nationCards[i].isOn != on) nationCards[i].SetIsOnWithoutNotify(on);
         }
     }
 
@@ -107,11 +127,12 @@ public class MenuPolish : MonoBehaviour
             float s = 1f + Mathf.Sin(Time.unscaledTime * 1.6f) * 0.012f;
             title.localScale = new Vector3(s, s, 1f);
         }
+        SyncTickedCard();
         for (int i = 0; i < nationCards.Length && i < glows.Length; i++)
         {
             if (glows[i] == null || nationCards[i] == null) continue;
             bool on = nationCards[i].isOn;
-            float pulse = 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 3.2f);
+            float pulse = 0.72f + 0.28f * Mathf.Sin(Time.unscaledTime * 3.2f);
             Color c = PolishUI.Gold;
             c.a = Mathf.Lerp(glows[i].color.a, on ? pulse : 0f, PolishUI.Damp(14f, Time.unscaledDeltaTime));
             glows[i].color = c;

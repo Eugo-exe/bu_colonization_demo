@@ -21,7 +21,7 @@ public class GameFeel : MonoBehaviour
     private readonly Dictionary<Sfx, float> lastPlayed = new Dictionary<Sfx, float>();
     private AudioSource source;
     private Image fader;
-    private float fadeStart = -10f;
+    private float fadeElapsed = 10f;
     private float nextScan;
 
     public bool Muted { get; private set; }
@@ -57,7 +57,7 @@ public class GameFeel : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        fadeStart = Time.unscaledTime;
+        fadeElapsed = 0f;
         nextScan = 0;
         if (scene.name == "Map01") new GameObject("Expedition HUD").AddComponent<MapHud>();
         else if (scene.name == "MainMenu" || scene.name == "SelectNation") new GameObject("Menu polish").AddComponent<MenuPolish>();
@@ -65,8 +65,10 @@ public class GameFeel : MonoBehaviour
 
     private void Update()
     {
-        // Scene fade-in. The overlay never blocks input.
-        float t = (Time.unscaledTime - fadeStart) / 0.55f;
+        // Scene fade-in. The overlay never blocks input. Each frame advances it by at most 1/30 s so
+        // the long first frame after a scene load cannot swallow the whole fade.
+        fadeElapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+        float t = fadeElapsed / 0.55f;
         if (fader != null)
         {
             float a = t >= 1f ? 0f : 1f - PolishUI.EaseOutCubic(t);
@@ -121,7 +123,7 @@ public class GameFeel : MonoBehaviour
         Destroy(canvas.GetComponent<GraphicRaycaster>());
         fader = PolishUI.Image(canvas.transform, "Scene fade", null, new Color(0.02f, 0.03f, 0.04f, 1f));
         PolishUI.Stretch(fader.rectTransform);
-        fadeStart = Time.unscaledTime;
+        fadeElapsed = 0f;
     }
 
     // ---------- Sound synthesis (no audio assets needed) ----------

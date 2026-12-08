@@ -42,6 +42,7 @@ public partial class MapHud
     private RectTransform pointer;
     private Image pointerArrow;
     private TMP_Text pointerText;
+    private Image pointerPill;
     private CanvasGroup pointerGroup;
 
     private void BuildObjective()
@@ -113,7 +114,9 @@ public partial class MapHud
             stepDone[4] = true;
 
         int step = System.Array.IndexOf(stepDone, false);
-        if (step != shownStep)
+        // A step can finish behind a story panel, a dialog, the colony or Europe screen, or during
+        // the other nations' turn. Hold the "Done" toast and the next step until the map is back.
+        if (step != shownStep && (shownStep < 0 || gm.CanIssueMapOrders))
         {
             if (shownStep >= 0)
             {
@@ -137,6 +140,7 @@ public partial class MapHud
             }
         }
 
+        step = shownStep;
         string hint = step < 0 ? "" : LiveHint(step);
         if (objHint.text != hint) objHint.text = hint;
         bool hintVisible = !objCollapsed && hint.Length > 0;
@@ -198,10 +202,7 @@ public partial class MapHud
         PolishUI.Pin(shadow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(110, 110));
         pointerArrow = PolishUI.Image(pointer, "Arrow", PolishUI.Arrow, PolishUI.Gold);
         PolishUI.Pin(pointerArrow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(64, 64));
-        pointerText = PolishUI.Text(pointer, "Label", "", 20, PolishUI.Gold, TextAlignmentOptions.Center);
-        pointerText.fontStyle = FontStyles.Bold;
-        pointerText.textWrappingMode = TextWrappingModes.NoWrap;
-        PolishUI.Pin(pointerText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(260, 30));
+        pointerText = PolishUI.PillText(pointer, "Label", "", 20, PolishUI.Gold, out pointerPill);
     }
 
     private void RefreshPointer()
@@ -219,8 +220,13 @@ public partial class MapHud
         Vector2 arrowPos = target - dir * (58f + bob);
         pointer.anchoredPosition = arrowPos;
         pointerArrow.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-        pointerText.text = "<mark=#0A0E10C8 padding=\"12,12,4,4\">" + label + "</mark>";
-        pointerText.rectTransform.anchoredPosition = -dir * 52f + (Mathf.Abs(dir.x) > 0.5f ? new Vector2(0, 40) : Vector2.zero);
+        if (pointerText.text != label)
+        {
+            pointerText.text = label;
+            PolishUI.FitPill(pointerPill.rectTransform, pointerText);
+        }
+        // The label rides above the arrow, leaning toward the target, so it never sits on the unit.
+        pointerPill.rectTransform.anchoredPosition = Mathf.Abs(dir.x) > 0.5f ? new Vector2(dir.x * 40f, 50f) : -dir * 56f;
     }
 
     private bool TryGetPointer(out Vector3 world, out Vector2 dir, out string label)
@@ -234,7 +240,9 @@ public partial class MapHud
             case 0:
                 if (unit is NavalUnit ship && ship.Faction == player && !ship.IsMoving && ship.MovePoint > 0)
                 {
-                    world = ship.transform.position + new Vector3(-gm.HexCellSize.x * 0.9f, 0, 0);
+                    // Aim at the hex to the west itself: that is the one to right-click.
+                    Hex west = ship.CurHex != null ? HexCalculator.FindHexByDir(ship.CurHex, HexDirection.Left, gm.AllHexes) : null;
+                    world = west != null ? west.transform.position : ship.transform.position + new Vector3(-gm.HexCellSize.x, 0, 0);
                     dir = Vector2.left;
                     label = "SAIL WEST";
                     return true;

@@ -16,6 +16,9 @@ public partial class MapHud : MonoBehaviour
     private GameManager gm => GameManager.instance;
     private UIManager ui => UIManager.instance;
 
+    /// <summary>The HUD of the running Map01 scene, if any.</summary>
+    public static MapHud Active { get; private set; }
+
     private Canvas canvas;
     private RectTransform root;
     private CanvasGroup rootGroup;
@@ -29,6 +32,7 @@ public partial class MapHud : MonoBehaviour
     private RectTransform moneyAnchor;
     private float shownMoney;
     private int lastMoney = int.MinValue;
+    private int pendingMoneyDelta;
 
     // Unit card
     private RectTransform unitCard;
@@ -71,6 +75,10 @@ public partial class MapHud : MonoBehaviour
     private GameObject combatPanel;
     private float nextUnitScan;
 
+    // HUD areas the IMGUI movement overlay leaves clear (IMGUI always draws above uGUI).
+    private readonly List<RectTransform> occluders = new List<RectTransform>();
+    private static readonly Vector3[] cornerBuffer = new Vector3[4];
+
     // Right-click feedback
     private Unit pendingUnit;
     private Hex pendingHex;
@@ -79,6 +87,13 @@ public partial class MapHud : MonoBehaviour
 
     private class Toast { public RectTransform rect; public CanvasGroup group; public float born; public float life; }
     private class Floater { public RectTransform rect; public CanvasGroup group; public Vector3 world; public bool worldSpace; public Vector2 start; public float born; public float life; }
+
+    private void Awake() => Active = this;
+
+    private void OnDestroy()
+    {
+        if (Active == this) Active = null;
+    }
 
     private IEnumerator Start()
     {
@@ -123,12 +138,56 @@ public partial class MapHud : MonoBehaviour
 
         toastRoot = PolishUI.Rect(root, "Toasts");
         PolishUI.Pin(toastRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -84), new Vector2(620, 300));
+
+        occluders.Add(objective);
+        occluders.Add(unitCard);
+        occluders.Add((RectTransform)endTurn.transform);
+        occluders.Add(tip);
+        occluders.Add(banner);
+        occluders.Add(pointerPill.rectTransform);
+        // The scene's FIELD GUIDE button sits on the lecture canvas, also under the overlay.
+        RectTransform guideButton = FindObjectsByType<RectTransform>(FindObjectsInactive.Include)
+            .FirstOrDefault(r => r.name == "Open field guide" && r.gameObject.scene == gameObject.scene);
+        if (guideButton != null) occluders.Add(guideButton);
+    }
+
+    /// <summary>Screen areas, in IMGUI coordinates (origin top-left), that the movement overlay in
+    /// UIManager must leave clear so its grid and highlights never draw over the HUD.</summary>
+    public static void CollectOverlayOccluders(List<Rect> rects)
+    {
+        rects.Clear();
+        MapHud hud = Active;
+        if (hud == null || !hud.built || hud.rootGroup.alpha < 0.05f) return;
+        foreach (RectTransform rect in hud.occluders) AddOccluder(rects, rect);
+        foreach (Toast toast in hud.toasts) AddOccluder(rects, toast.rect);
+        foreach (Floater floater in hud.floaters) AddOccluder(rects, floater.rect);
+    }
+
+    private static readonly List<CanvasGroup> groupBuffer = new List<CanvasGroup>();
+
+    private static void AddOccluder(List<Rect> rects, RectTransform rect)
+    {
+        if (rect == null || !rect.gameObject.activeInHierarchy) return;
+        // Faded-out elements (hidden pointer, finished banner) keep their rects; skip them.
+        rect.GetComponentsInParent(false, groupBuffer);
+        foreach (CanvasGroup group in groupBuffer)
+            if (group.alpha < 0.05f) return;
+        Canvas canvas = rect.GetComponentInParent<Canvas>();
+        Camera cam = canvas == null || canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
+        rect.GetWorldCorners(cornerBuffer);
+        Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, cornerBuffer[0]);
+        Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, cornerBuffer[2]);
+        // Whole pixels, so fills clipped around an occluder meet without a seam.
+        const float pad = 2f;
+        rects.Add(Rect.MinMaxRect(Mathf.Floor(min.x - pad), Mathf.Floor(Screen.height - max.y - pad),
+            Mathf.Ceil(max.x + pad), Mathf.Ceil(Screen.height - min.y + pad)));
     }
 
     private void BuildTopBar()
     {
         Image bar = PolishUI.Image(root, "Top bar", null, new Color(0.04f, 0.06f, 0.07f, 0.88f), true);
         PolishUI.Place(bar.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -64), Vector2.zero);
+        occluders.Add(bar.rectTransform);
         Image line = PolishUI.Image(bar.transform, "Gold line", null, new Color(0.95f, 0.80f, 0.47f, 0.7f));
         PolishUI.Place(line.rectTransform, new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 2));
 
@@ -149,8 +208,10 @@ public partial class MapHud : MonoBehaviour
         sub.rectTransform.offsetMax = new Vector2(0, -32);
         nationText.text = gm.PlayerFaction.Nation.ToString().ToUpperInvariant();
 
+        // The calendar and status pill sit a little left of centre so the pill keeps clear of the
+        // right-anchored treasury on 16:10 screens as well as 16:9.
         var center = PolishUI.Rect(bar.transform, "Calendar");
-        PolishUI.Pin(center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-70, 0), new Vector2(300, 60));
+        PolishUI.Pin(center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-100, 0), new Vector2(300, 60));
         yearText = PolishUI.Text(center, "Year", "", 30, PolishUI.Paper, TextAlignmentOptions.Center);
         yearText.fontStyle = FontStyles.Bold;
         yearText.rectTransform.offsetMin = new Vector2(0, 18);
@@ -158,7 +219,7 @@ public partial class MapHud : MonoBehaviour
         turnText.rectTransform.offsetMax = new Vector2(0, -40);
 
         Image pill = PolishUI.Image(bar.transform, "Status", PolishUI.Rounded, new Color(1, 1, 1, 0.08f));
-        PolishUI.Pin(pill.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(210, 0), new Vector2(290, 38));
+        PolishUI.Pin(pill.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(178, 0), new Vector2(290, 38));
         statusDot = PolishUI.Image(pill.transform, "Dot", PolishUI.Circle, PolishUI.Good);
         PolishUI.Pin(statusDot.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(22, 0), new Vector2(14, 14));
         statusText = PolishUI.Text(pill.transform, "Text", "", 17, PolishUI.Paper);
@@ -198,10 +259,11 @@ public partial class MapHud : MonoBehaviour
         unitCard.pivot = Vector2.zero;
         unitCard.anchoredPosition = new Vector2(16, 98);
 
+        // 108 px keeps the disc above the full-width hint line (which starts 124 px down).
         Image disc = PolishUI.Image(unitCard, "Portrait disc", PolishUI.Circle, new Color(0.95f, 0.88f, 0.70f, 0.16f));
-        PolishUI.Pin(disc.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(124, 124));
+        PolishUI.Pin(disc.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -12), new Vector2(108, 108));
         disc.rectTransform.pivot = new Vector2(0, 1);
-        disc.rectTransform.anchoredPosition = new Vector2(16, -14);
+        disc.rectTransform.anchoredPosition = new Vector2(24, -12);
         portrait = PolishUI.Image(disc.transform, "Portrait", null, Color.white);
         portrait.preserveAspect = true;
         PolishUI.Stretch(portrait.rectTransform, 6);
@@ -271,6 +333,7 @@ public partial class MapHud : MonoBehaviour
         Image pill = PolishUI.Image(root, "Controls", PolishUI.Rounded, new Color(0.04f, 0.06f, 0.07f, 0.72f));
         PolishUI.Pin(pill.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(940, 34));
         pill.rectTransform.pivot = new Vector2(0.5f, 0);
+        occluders.Add(pill.rectTransform);
         var text = PolishUI.Text(pill.transform, "Text",
             "<b>Left-click</b> select   <b>Right-click</b> move   <b>Tab</b> next unit   <b>Backspace</b> end turn   " +
             "<b>WASD</b> pan   <b>Wheel</b> zoom   <b>G</b> grid   <b>E</b> Europe   <b>F1</b> guide",
@@ -283,9 +346,10 @@ public partial class MapHud : MonoBehaviour
 
     private void BuildBanner()
     {
+        // Above the screen centre, where the camera puts the selected unit, so it does not cover it.
         Image card = PolishUI.Image(root, "Turn banner", PolishUI.Rounded, new Color(0.04f, 0.06f, 0.07f, 0.86f));
         banner = card.rectTransform;
-        PolishUI.Pin(banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 150), new Vector2(640, 136));
+        PolishUI.Pin(banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 215), new Vector2(640, 136));
         bannerGroup = card.gameObject.AddComponent<CanvasGroup>();
         bannerGroup.blocksRaycasts = false;
         bannerGroup.alpha = 0;
@@ -355,7 +419,7 @@ public partial class MapHud : MonoBehaviour
         rootGroup.interactable = !modal;
 
         TrackEvents(modal);
-        RefreshTopBar();
+        RefreshTopBar(modal);
         RefreshUnitCard();
         RefreshEndTurn();
         RefreshObjective();
@@ -376,13 +440,18 @@ public partial class MapHud : MonoBehaviour
         }
     }
 
-    private void RefreshTopBar()
+    private void RefreshTopBar(bool modal)
     {
         yearText.text = "YEAR " + gm.Year;
         turnText.text = "Turn " + gm.GameTurn;
         int money = gm.PlayerFaction.Money;
-        shownMoney = Mathf.Lerp(shownMoney, money, PolishUI.Damp(10f, Time.unscaledDeltaTime));
-        if (Mathf.Abs(shownMoney - money) < 0.5f) shownMoney = money;
+        // While Europe or a colony covers the HUD the counter waits, so the player sees it roll to
+        // the new total when they come back to the map.
+        if (!modal)
+        {
+            shownMoney = Mathf.Lerp(shownMoney, money, PolishUI.Damp(6f, Time.unscaledDeltaTime));
+            if (Mathf.Abs(shownMoney - money) < 0.5f) shownMoney = money;
+        }
         moneyText.text = Mathf.RoundToInt(shownMoney).ToString("N0");
 
         bool yours = gm.PlayerTurn;
@@ -413,7 +482,9 @@ public partial class MapHud : MonoBehaviour
         bool any = false;
         foreach (Unit unit in gm.PlayerFaction.Units)
         {
-            if (!IsMapUnit(unit) || unit.UnitStatus == UnitStatus.OnBoard) continue;
+            if (!IsMapUnit(unit)) continue;
+            // Passengers wait for their ship at sea, but once it is beside land they can go ashore.
+            if (unit.UnitStatus == UnitStatus.OnBoard && !gm.CheckIfHexAroundHasLand(unit.CurHex)) continue;
             any = true;
             if (unit.MovePoint > 0 && unit.UnitStatus != UnitStatus.Clearing && unit.UnitStatus != UnitStatus.Building) return false;
         }
@@ -424,13 +495,18 @@ public partial class MapHud : MonoBehaviour
     {
         return unit != null && unit.CurHex != null && unit.UnitStatus != UnitStatus.Hidden
             && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.WorkInTown
-            && unit.UnitStatus != UnitStatus.ToBoard;
+            && unit.UnitStatus != UnitStatus.ToBoard
+            // Passengers ride hidden aboard their ship; any other unit on the map is active
+            // (colonists waiting in Europe keep a stale hex but are switched off).
+            && (unit.UnitStatus == UnitStatus.OnBoard || unit.gameObject.activeInHierarchy);
     }
 
     private void RefreshUnitCard()
     {
         Unit unit = gm.CurUnit;
-        bool show = unit != null && unit.Faction == gm.PlayerFaction && unit.CurHex != null;
+        // A colonist put to work in a colony stays the current unit in GameManager, but it is no
+        // longer on the map and cannot take orders, so the card hides.
+        bool show = unit != null && unit.Faction == gm.PlayerFaction && IsMapUnit(unit);
         if (unitCard.gameObject.activeSelf != show) unitCard.gameObject.SetActive(show);
         if (!show) { shownUnit = null; return; }
 
@@ -458,8 +534,9 @@ public partial class MapHud : MonoBehaviour
         SetPips(unit.MovePoint, unit.MovePointMax);
         unitHint.text = UnitHint(unit, land, ship);
 
+        // Inside a colony neither order can apply, so the two buttons step aside for OPEN COLONY.
         bool pioneer = land != null && land.LandUnitType == LandUnitType.HardyPioneers && land.UnitStatus != UnitStatus.OnBoard
-            && hex.HexType != HexType.Ocean;
+            && hex.HexType != HexType.Ocean && !hex.HasTown;
         bool busy = unit.UnitStatus == UnitStatus.Clearing || unit.UnitStatus == UnitStatus.Building;
         clearButton.gameObject.SetActive(pioneer);
         buildButton.gameObject.SetActive(pioneer);
@@ -537,9 +614,15 @@ public partial class MapHud : MonoBehaviour
         {
             int delta = money - lastMoney;
             GameFeel.PlaySfx(delta > 0 ? Sfx.Coin : Sfx.Spend);
-            if (!modal) FloatUi(moneyAnchor, (delta > 0 ? "+" : "") + delta.ToString("N0"), delta > 0 ? PolishUI.Good : PolishUI.Bad);
+            pendingMoneyDelta += delta;
         }
         lastMoney = money;
+        if (!modal && pendingMoneyDelta != 0)
+        {
+            // Trades made in Europe show as one net change once the map is back.
+            FloatUi(moneyText.rectTransform, (pendingMoneyDelta > 0 ? "+" : "") + pendingMoneyDelta.ToString("N0"), pendingMoneyDelta > 0 ? PolishUI.Good : PolishUI.Bad);
+            pendingMoneyDelta = 0;
+        }
 
         if (gm.PlayerTurn != lastPlayerTurn)
         {
@@ -722,14 +805,14 @@ public partial class MapHud : MonoBehaviour
 
     private void Float(Vector3 world, string message, Color color)
     {
-        // A <mark> backing keeps the text legible on any terrain without a per-text material.
-        var text = PolishUI.Text(root, "Float", "<mark=#0A0E10C0 padding=\"10,10,4,4\">" + message + "</mark>", 22, color, TextAlignmentOptions.Center);
-        text.fontStyle = FontStyles.Bold;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        PolishUI.Pin(text.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 40));
-        var group = text.gameObject.AddComponent<CanvasGroup>();
+        // A dark pill keeps the text legible on any terrain and over unit icons.
+        PolishUI.PillText(root, "Float", message, 22, color, out Image pill);
+        RectTransform rect = pill.rectTransform;
+        rect.anchorMin = rect.anchorMax = Vector2.zero;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        var group = pill.gameObject.AddComponent<CanvasGroup>();
         group.blocksRaycasts = false;
-        floaters.Add(new Floater { rect = text.rectTransform, group = group, world = world, worldSpace = true, born = Time.unscaledTime, life = 1.6f });
+        floaters.Add(new Floater { rect = rect, group = group, world = world, worldSpace = true, born = Time.unscaledTime, life = 1.6f });
     }
 
     private void FloatUi(RectTransform anchor, string message, Color color)
@@ -858,25 +941,31 @@ public partial class MapHud : MonoBehaviour
 
     private void AddManagementHints()
     {
-        Hint("TownPanel", "Drag a colonist onto a land tile to put them to work, then choose what to produce.   " +
-            "Drag goods between the warehouse row and the ship's hold.   <b>Esc</b> closes.");
+        // Colony: the food readout and the ship's hold both reach into the row above the goods, so
+        // the hint sits in the empty right-hand column under the colony map instead.
+        Hint("TownPanel", "<b>Put colonists to work:</b> drag a colonist onto a land tile around the colony, then choose what to produce.\n" +
+            "<b>Cargo:</b> drag goods between the warehouse row and the ship's hold.\n<b>Esc</b> closes.",
+            new Vector2(0.662f, 0.168f), new Vector2(0.972f, 0.345f), true);
         Hint("EuropePanel", "<b>Sell:</b> drag cargo from the hold onto that good.   <b>Buy:</b> drag a good into the hold.   " +
-            "<b>Sail:</b> drag a ship onto BOUND FOR COLONY.   Prices read <b>sell / buy</b>.   <b>Esc</b> closes.");
+            "<b>Sail:</b> drag a ship onto BOUND FOR COLONY.   Prices read <b>sell / buy</b>.   <b>Esc</b> closes.",
+            new Vector2(0.02f, 0.152f), new Vector2(0.98f, 0.178f), false);
     }
 
-    private void Hint(string panelName, string message)
+    private void Hint(string panelName, string message, Vector2 anchorMin, Vector2 anchorMax, bool wrap)
     {
         RectTransform panel = FindObjectsByType<RectTransform>(FindObjectsInactive.Include)
             .FirstOrDefault(r => r.name == panelName && r.gameObject.scene == SceneManager.GetActiveScene());
         if (panel == null || panel.Find("Polish hint") != null) return;
         Image pill = PolishUI.Image(panel, "Polish hint", PolishUI.Rounded, new Color(0.03f, 0.05f, 0.06f, 0.82f));
-        PolishUI.Place(pill.rectTransform, new Vector2(0.02f, 0.152f), new Vector2(0.98f, 0.178f), Vector2.zero, Vector2.zero);
-        var text = PolishUI.Text(pill.transform, "Text", message, 18, PolishUI.Paper, TextAlignmentOptions.Center);
+        PolishUI.Place(pill.rectTransform, anchorMin, anchorMax, Vector2.zero, Vector2.zero);
+        var text = PolishUI.Text(pill.transform, "Text", message, 18, PolishUI.Paper,
+            wrap ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center);
         text.enableAutoSizing = true;
         text.fontSizeMin = 11;
         text.fontSizeMax = 18;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.rectTransform.offsetMin = new Vector2(14, 0);
-        text.rectTransform.offsetMax = new Vector2(-14, 0);
+        text.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+        if (wrap) text.lineSpacing = 6;
+        text.rectTransform.offsetMin = new Vector2(wrap ? 18 : 14, wrap ? 8 : 0);
+        text.rectTransform.offsetMax = new Vector2(wrap ? -18 : -14, wrap ? -8 : 0);
     }
 }

@@ -10,6 +10,12 @@ public partial class UIManager
     private Texture2D movementHexFill;
     private GUIStyle movementCostStyle;
 
+    // IMGUI draws above every uGUI canvas, so the overlay leaves the HUD's panels clear itself.
+    private static readonly List<Rect> overlayOccluders = new List<Rect>();
+    private static readonly List<Vector2> visibleSpans = new List<Vector2>();
+    private static readonly List<Rect> visibleRects = new List<Rect>();
+    private static readonly List<Rect> clippedRects = new List<Rect>();
+
     private static readonly Color ReachableColor = new Color(0.35f, 1f, 0.58f);
     private static readonly Color CurrentHexColor = new Color(0.28f, 0.83f, 1f);
     private static readonly Vector2[] MovementHexCorners =
@@ -64,9 +70,11 @@ public partial class UIManager
             return;
 
         EnsureMovementOverlayStyles();
+        MapHud.CollectOverlayOccluders(overlayOccluders);
         Unit unit = gm.CurUnit;
         List<Hex> destinations = GetMoveDestinations(unit);
-        Hex hovered = GetHoveredHex(cam);
+        // No hover highlight while the pointer rests on a HUD panel or button.
+        Hex hovered = PointerOverOccluder() ? null : GetHoveredHex(cam);
         Vector2 size = gm.HexCellSize;
 
         if (showMovementGrid)
@@ -87,11 +95,14 @@ public partial class UIManager
         foreach (Hex hex in destinations)
         {
             Rect rect = HexScreenRect(hex, cam, size);
-            DrawOverlayTexture(rect, movementHexFill, new Color(0.16f, 0.95f, 0.39f, hex == hovered ? 0.36f : 0.11f + 0.08f * breathe));
+            DrawOverlayFill(rect, movementHexFill, new Color(0.16f, 0.95f, 0.39f, hex == hovered ? 0.36f : 0.11f + 0.08f * breathe));
             DrawHexOutline(hex, cam, size, ReachableColor, hex == hovered ? 3f : 2f, false);
             Vector2 center = ScreenGuiPoint(cam, hex.Pos);
-            DrawOverlayTexture(new Rect(center.x - 10, center.y - 10, 20, 20), movementHexFill, new Color(0.03f, 0.12f, 0.1f, 0.94f));
-            GUI.Label(new Rect(center.x - 10, center.y - 10, 20, 20), hex.MoveCost.ToString(), movementCostStyle);
+            Rect badge = new Rect(center.x - 10, center.y - 10, 20, 20);
+            if (IsOccluded(badge))
+                continue;
+            DrawOverlayTexture(badge, movementHexFill, new Color(0.03f, 0.12f, 0.1f, 0.94f));
+            GUI.Label(badge, hex.MoveCost.ToString(), movementCostStyle);
         }
 
         DrawHexOutline(unit.CurHex, cam, size, CurrentHexColor, 2.5f, false);
@@ -173,7 +184,137 @@ public partial class UIManager
         }
     }
 
+    private static bool PointerOverOccluder()
+    {
+        if (Mouse.current == null)
+            return false;
+        Vector2 mouse = Mouse.current.position.ReadValue();
+        return IsOccluded(new Vector2(mouse.x, Screen.height - mouse.y));
+    }
+
+    private static bool IsOccluded(Vector2 point)
+    {
+        foreach (Rect occluder in overlayOccluders)
+            if (occluder.Contains(point))
+                return true;
+        return false;
+    }
+
+    private static bool IsOccluded(Rect rect)
+    {
+        foreach (Rect occluder in overlayOccluders)
+            if (occluder.Overlaps(rect))
+                return true;
+        return false;
+    }
+
+    /// <summary>Draws a texture clipped to the area outside every HUD occluder.</summary>
+    private static void DrawOverlayFill(Rect rect, Texture texture, Color color)
+    {
+        visibleRects.Clear();
+        visibleRects.Add(rect);
+        foreach (Rect occluder in overlayOccluders)
+        {
+            clippedRects.Clear();
+            foreach (Rect part in visibleRects)
+                SubtractRect(part, occluder, clippedRects);
+            visibleRects.Clear();
+            visibleRects.AddRange(clippedRects);
+            if (visibleRects.Count == 0)
+                return;
+        }
+
+        Color previous = GUI.color;
+        GUI.color = color;
+        foreach (Rect part in visibleRects)
+        {
+            if (part.width < 0.5f || part.height < 0.5f)
+                continue;
+            if (part == rect)
+            {
+                GUI.DrawTexture(rect, texture);
+                continue;
+            }
+            GUI.BeginClip(part);
+            GUI.DrawTexture(new Rect(rect.x - part.x, rect.y - part.y, rect.width, rect.height), texture);
+            GUI.EndClip();
+        }
+        GUI.color = previous;
+    }
+
+    /// <summary>Adds the up to four pieces of rect that lie outside cut.</summary>
+    private static void SubtractRect(Rect rect, Rect cut, List<Rect> output)
+    {
+        if (!rect.Overlaps(cut))
+        {
+            output.Add(rect);
+            return;
+        }
+        if (cut.yMin > rect.yMin) output.Add(Rect.MinMaxRect(rect.xMin, rect.yMin, rect.xMax, cut.yMin));
+        if (cut.yMax < rect.yMax) output.Add(Rect.MinMaxRect(rect.xMin, cut.yMax, rect.xMax, rect.yMax));
+        float top = Mathf.Max(rect.yMin, cut.yMin), bottom = Mathf.Min(rect.yMax, cut.yMax);
+        if (cut.xMin > rect.xMin) output.Add(Rect.MinMaxRect(rect.xMin, top, cut.xMin, bottom));
+        if (cut.xMax < rect.xMax) output.Add(Rect.MinMaxRect(cut.xMax, top, rect.xMax, bottom));
+    }
+
+    /// <summary>Draws the parts of a line that lie outside every HUD occluder.</summary>
     private static void DrawOverlayLine(Vector2 from, Vector2 to, Color color, float width)
+    {
+        if (overlayOccluders.Count == 0)
+        {
+            DrawOverlaySegment(from, to, color, width);
+            return;
+        }
+        visibleSpans.Clear();
+        visibleSpans.Add(new Vector2(0f, 1f));
+        foreach (Rect occluder in overlayOccluders)
+        {
+            if (!ClipSegment(from, to, occluder, out float enter, out float exit))
+                continue;
+            for (int i = visibleSpans.Count - 1; i >= 0; i--)
+            {
+                Vector2 span = visibleSpans[i];
+                if (exit <= span.x || enter >= span.y)
+                    continue;
+                visibleSpans.RemoveAt(i);
+                if (span.x < enter) visibleSpans.Add(new Vector2(span.x, enter));
+                if (exit < span.y) visibleSpans.Add(new Vector2(exit, span.y));
+            }
+        }
+        foreach (Vector2 span in visibleSpans)
+            if (span.y - span.x > 0.002f)
+                DrawOverlaySegment(Vector2.Lerp(from, to, span.x), Vector2.Lerp(from, to, span.y), color, width);
+    }
+
+    /// <summary>Liang-Barsky: the parameter range [enter, exit] of the segment inside the rect.</summary>
+    private static bool ClipSegment(Vector2 a, Vector2 b, Rect rect, out float enter, out float exit)
+    {
+        enter = 0f;
+        exit = 1f;
+        Vector2 d = b - a;
+        return ClipEdge(-d.x, a.x - rect.xMin, ref enter, ref exit) && ClipEdge(d.x, rect.xMax - a.x, ref enter, ref exit)
+            && ClipEdge(-d.y, a.y - rect.yMin, ref enter, ref exit) && ClipEdge(d.y, rect.yMax - a.y, ref enter, ref exit);
+    }
+
+    private static bool ClipEdge(float p, float q, ref float enter, ref float exit)
+    {
+        if (Mathf.Approximately(p, 0f))
+            return q >= 0f;
+        float t = q / p;
+        if (p < 0f)
+        {
+            if (t > exit) return false;
+            if (t > enter) enter = t;
+        }
+        else
+        {
+            if (t < enter) return false;
+            if (t < exit) exit = t;
+        }
+        return true;
+    }
+
+    private static void DrawOverlaySegment(Vector2 from, Vector2 to, Color color, float width)
     {
         Matrix4x4 matrix = GUI.matrix;
         Vector2 delta = to - from;
